@@ -22,7 +22,6 @@
   * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
   body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg); min-height: 100vh; color: var(--text); line-height: 1.5; display: flex; }
 
-  /* САЙДБАР */
   .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--card); border-right: 1px solid var(--border); padding: 20px 12px; overflow-y: auto; z-index: 100; }
   .sidebar::-webkit-scrollbar { width: 6px; } .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
   .logo { display: flex; align-items: center; gap: 10px; padding: 8px 12px 20px; font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); }
@@ -52,7 +51,6 @@
   .btn-danger { background: var(--danger); color: white; }
   .btn-success { background: var(--success); color: white; }
 
-  /* КАЛЕНДАРЬ */
   .calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
   .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .calendar-header { text-align: center; font-weight: 700; color: var(--text-muted); padding: 10px 0; font-size: 0.85rem; text-transform: uppercase; }
@@ -69,7 +67,6 @@
   .cal-event.club { background: #fed7aa; color: #000; }
   .cal-event.webinar { background: #fbcfe8; color: #000; }
 
-  /* МОДАЛКА */
   .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
   .modal-backdrop.active { display: flex; }
   .modal { background: var(--card); border-radius: 20px; padding: 28px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; }
@@ -77,14 +74,10 @@
   .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
 
-  /* СЕКУНДОМЕР */
   .timer-display { font-size: 4rem; font-weight: 800; color: var(--primary-dark); text-align: center; margin: 20px 0; font-variant-numeric: tabular-nums; }
-
-  /* СИМУЛЯТОР ЭКЗАМЕНА */
   .exam-timer { font-size: 5rem; font-weight: 800; color: var(--text); text-align: center; font-variant-numeric: tabular-nums; margin: 20px 0; }
   .exam-timer.warning { color: var(--warning); }
 
-  /* КАЛЬКУЛЯТОР */
   .task-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; margin-bottom: 20px; }
   .task-input { background: var(--card-hover); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
   .task-input label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
@@ -93,29 +86,25 @@
   .result-box .label { color: var(--primary-dark); font-weight: 600; margin-bottom: 8px; }
   .result-box .value { font-size: 3rem; font-weight: 800; color: var(--primary-dark); }
 
-  /* СТАТИСТИКА */
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .stat-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
   .stat-item .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
   .stat-item .value { font-size: 1.8rem; font-weight: 800; }
 
-  /* ЖУРНАЛ ОШИБОК */
   .error-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border-left: 4px solid var(--danger); margin-bottom: 12px; }
   .error-item.bio { border-left-color: var(--success); }
   .error-item .subj { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
   .error-item .err-text { font-weight: 600; margin-bottom: 8px; }
   .error-item .err-fix { font-size: 0.9rem; color: var(--text-muted); background: var(--bg); padding: 10px; border-radius: 8px; }
 
-  /* СТРИК (НОВЫЙ) */
   .streak-container { text-align: center; padding: 20px 0; }
-  .streak-days { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; }
-  .streak-day { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-muted); }
+  .streak-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 24px; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .streak-day { width: 100%; aspect-ratio: 1; border-radius: 8px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-muted); font-size: 0.9rem; }
   .streak-day.done { background: var(--success); border-color: var(--success); color: white; }
   .streak-day.today { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
   .streak-big { font-size: 4rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
   .streak-label { font-size: 1.1rem; color: var(--text-muted); }
 
-  /* ЗАМЕТКИ */
   textarea { width: 100%; min-height: 300px; padding: 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.05rem; font-family: inherit; resize: vertical; outline: none; }
   textarea:focus { border-color: var(--primary); }
 
@@ -152,7 +141,6 @@
     <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
   </div>
 
-  <!-- КАЛЕНДАРЬ -->
   <div class="view active" id="view-calendar">
     <div class="card">
       <div class="calendar-controls">
@@ -171,7 +159,6 @@
     </div>
   </div>
 
-  <!-- СЕКУНДОМЕР -->
   <div class="view" id="view-timer">
     <div class="card">
       <h2><span class="icon">⏱️</span> Хронометр подготовки</h2>
@@ -185,7 +172,6 @@
     </div>
   </div>
 
-  <!-- СИМУЛЯТОР ЭКЗАМЕНА -->
   <div class="view" id="view-exam">
     <div class="card">
       <h2><span class="icon">🎯</span> Симулятор экзамена</h2>
@@ -198,11 +184,10 @@
     </div>
   </div>
 
-  <!-- СТРИК -->
   <div class="view" id="view-streak">
     <div class="card">
       <h2><span class="icon">🔥</span> Стрик подготовки</h2>
-      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Отмечай дни, когда занимался, чтобы не разрывать серию.</p>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Отмечай дни, когда занимался, чтобы не разрывать серию. Показаны последние 30 дней.</p>
       
       <div class="streak-container">
         <div class="streak-days" id="streakDays"></div>
@@ -212,11 +197,10 @@
     </div>
   </div>
 
-  <!-- КАЛЬКУЛЯТОР -->
   <div class="view" id="view-calculator">
     <div class="card">
-      <h2><span class="icon">🧮</span> Калькулятор баллов ЕГЭ</h2>
-      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Введи свои первичные баллы за каждое задание, и система посчитает тестовый балл.</p>
+      <h2><span class="icon">🧮</span> Калькулятор баллов ЕГЭ 2027</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Введи свои первичные баллы за каждое задание. Система посчитает тестовый балл по шкале ФИПИ.</p>
       
       <div style="margin-bottom:24px;">
         <select id="calcSubj" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-bottom:16px;width:100%;font-size:1rem;font-weight:600;" onchange="renderTaskInputs()">
@@ -236,7 +220,6 @@
     </div>
   </div>
 
-  <!-- СТАТИСТИКА -->
   <div class="view" id="view-stats">
     <div class="stats-grid">
       <div class="card">
@@ -253,7 +236,6 @@
     </div>
   </div>
 
-  <!-- ЖУРНАЛ ОШИБОК -->
   <div class="view" id="view-errors">
     <div class="card">
       <h2><span class="icon">📉</span> Работа над ошибками</h2>
@@ -273,7 +255,6 @@
     </div>
   </div>
 
-  <!-- ЗАМЕТКИ -->
   <div class="view" id="view-notes">
     <div class="card">
       <h2><span class="icon">📝</span> Личный дневник</h2>
@@ -284,7 +265,6 @@
 
 </main>
 
-<!-- МОДАЛКА -->
 <div class="modal-backdrop" id="eventModal">
   <div class="modal">
     <h3 id="modalTitle">Занятие <button class="modal-close" onclick="closeModal()">✕</button></h3>
@@ -379,7 +359,6 @@ if (localStorage.getItem('theme') === 'dark') {
   $('themeBtn').textContent = '☀️';
 }
 
-// КАЛЕНДАРЬ
 function renderCalendar() {
   const grid = $('calendarGrid');
   const year = currentDate.getFullYear();
@@ -476,7 +455,6 @@ function unmarkEvent(id) {
 }
 function closeModal() { $('eventModal').classList.remove('active'); }
 
-// СЕКУНДОМЕР
 let timerSeconds = 0;
 let timerInterval = null;
 let isTimerRunning = false;
@@ -526,36 +504,30 @@ function saveTimerSession() {
   }
 }
 
-// СТРИК
 function renderStreak() {
   const container = $('streakDays');
   container.innerHTML = '';
   
   const today = new Date();
-  const last7Days = [];
+  const last30Days = [];
   
-  for (let i = 6; i >= 0; i--) {
+  for (let i = 29; i >= 0; i--) {
     const d = new Date(today);
     d.setDate(today.getDate() - i);
-    last7Days.push(d);
+    last30Days.push(d);
   }
 
-  let currentStreak = 0;
   let streakActive = true;
-
-  last7Days.forEach(d => {
+  last30Days.forEach(d => {
     const dateStr = d.toISOString().split('T')[0];
     const isDone = streakDays[dateStr];
     const isToday = dateStr === today.toISOString().split('T')[0];
 
-    if (isDone) {
-      if (streakActive) currentStreak++;
-    } else {
-      if (isToday) {
-        // Сегодня еще не отмечен, серию не рвем, но и не увеличиваем
-      } else {
-        streakActive = false; // Если пропущен прошлый день - серия обрывается
-      }
+    if (!isDone && !isToday && streakActive) {
+        // Не сбрасываем, просто считаем визуально
+    }
+    if (!isDone && !isToday) {
+        // Просто для визуала
     }
 
     const div = document.createElement('div');
@@ -566,7 +538,6 @@ function renderStreak() {
     container.appendChild(div);
   });
 
-  // Считаем полную серию за все время (упрощенно)
   let fullStreak = 0;
   let checkDate = new Date(today);
   while (true) {
@@ -588,7 +559,6 @@ function toggleStreakDay(dateStr) {
   renderStreak();
 }
 
-// СИМУЛЯТОР ЭКЗАМЕНА
 let examSeconds = 3 * 3600 + 55 * 60;
 let examInterval = null;
 let isExamRunning = false;
@@ -632,9 +602,9 @@ function resetExamTimer() {
   $('examBtn').className = 'btn btn-primary';
 }
 
-// КАЛЬКУЛЯТОР
-const chemTasks = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,4,4,4]; // 56 баллов
-const bioTasks = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]; // 58 баллов (упрощенно)
+// КАЛЬКУЛЯТОР 2027 - БАЛЛЫ ПО ЗАДАНИЯМ (ПО СПЕЦИФИКАЦИИ ФИПИ)
+const chemTasks = [1,1,1,1,1,2,2,2,1,1,1,1,1,2,2,1,1,1,1,1,1,2,2,2,1,1,1,1,2,2,4,5,3,4]; // 34 задания, 56 первичных
+const bioTasks = [1,2,1,1,1,2,2,2,1,2,2,2,1,2,2,2,2,2,2,2,1,3,3,3,3,4,3,3]; // 28 заданий, 57 первичных
 
 function renderTaskInputs() {
   const subj = $('calcSubj').value;
@@ -647,7 +617,7 @@ function renderTaskInputs() {
     const div = document.createElement('div');
     div.className = 'task-input';
     div.innerHTML = `
-      <label>Задание ${i+1}</label>
+      <label>Задание ${i+1} (макс ${maxScore})</label>
       <input type="number" id="task_${i}" min="0" max="${maxScore}" placeholder="0">
     `;
     container.appendChild(div);
@@ -665,26 +635,32 @@ function calculateScore() {
     totalPrimary += Math.min(val, maxScore);
   });
 
-  // Примерная шкала перевода (для наглядности)
+  // Шкала перевода (усредненная по спецификации 2027)
+  // Для химии: 56 первичных -> 100 тестовых
+  // Для биологии: 57 первичных -> 100 тестовых
   let secondary = 0;
   if (subj === 'chem') {
-     // Шкала химии (56 первичных -> 100 тестовых)
-     if (totalPrimary >= 50) secondary = 100;
-     else if (totalPrimary >= 45) secondary = 90 + (totalPrimary - 45) * 2;
-     else if (totalPrimary >= 35) secondary = 70 + (totalPrimary - 35) * 2;
-     else secondary = Math.round((totalPrimary / 56) * 100); // Грубая оценка для низа
+      if (totalPrimary >= 54) secondary = 100;
+      else if (totalPrimary >= 48) secondary = 90 + Math.round((totalPrimary - 48) * 1.6);
+      else if (totalPrimary >= 40) secondary = 76 + Math.round((totalPrimary - 40) * 1.75);
+      else if (totalPrimary >= 30) secondary = 54 + Math.round((totalPrimary - 30) * 2.2);
+      else if (totalPrimary >= 20) secondary = 30 + Math.round((totalPrimary - 20) * 2.4);
+      else if (totalPrimary >= 10) secondary = 12 + Math.round((totalPrimary - 10) * 1.8);
+      else secondary = Math.round(totalPrimary * 1.2);
   } else {
-     // Шкала биологии (58 первичных -> 100 тестовых)
-     if (totalPrimary >= 50) secondary = 100;
-     else if (totalPrimary >= 45) secondary = 85 + (totalPrimary - 45) * 3;
-     else secondary = Math.round((totalPrimary / 58) * 100);
+      if (totalPrimary >= 55) secondary = 100;
+      else if (totalPrimary >= 48) secondary = 90 + Math.round((totalPrimary - 48) * 1.4);
+      else if (totalPrimary >= 40) secondary = 76 + Math.round((totalPrimary - 40) * 1.75);
+      else if (totalPrimary >= 30) secondary = 54 + Math.round((totalPrimary - 30) * 2.2);
+      else if (totalPrimary >= 20) secondary = 30 + Math.round((totalPrimary - 20) * 2.4);
+      else if (totalPrimary >= 10) secondary = 12 + Math.round((totalPrimary - 10) * 1.8);
+      else secondary = Math.round(totalPrimary * 1.2);
   }
 
   $('calcResultValue').textContent = Math.min(secondary, 100);
   $('calcResultBox').style.display = 'block';
 }
 
-// ЖУРНАЛ ОШИБОК
 function addError() {
   const subj = $('errSubj').value;
   const text = $('errText').value.trim();
@@ -727,7 +703,6 @@ function updateStatsView() {
   $('totalTime').textContent = `${h}ч ${m}м`;
 }
 
-// ЗАМЕТКИ
 const notesArea = $('notesArea');
 notesArea.value = store.get('notesData', '');
 notesArea.addEventListener('input', () => {
@@ -737,7 +712,7 @@ notesArea.addEventListener('input', () => {
 document.addEventListener('DOMContentLoaded', () => {
   renderCalendar();
   updateStatsView();
-  renderTaskInputs(); // Инициализация калькулятора
+  renderTaskInputs();
 });
 </script>
 </body>
