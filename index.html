@@ -1,8 +1,493 @@
-width = chemTotal ? (chemDone / chemTotal * 100) + '%' : '0%';
-  if ($('statBio')) $('statBio').textContent = `${bioDone} / ${bioTotal}`;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 ЕГЭ-Хаб v4 — Стабильная версия</title>
+<style>
+  :root {
+    --bg: #faf8ff; --card: #ffffff; --card-hover: #fdfcff;
+    --text: #2d2a3e; --text-muted: #8b87a3; --border: #ece8f7;
+    --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #ede9fe;
+    --success: #34d399; --danger: #fb7185;
+    --theory: #bbf7d0; --practice: #fef08a; --club: #fed7aa; --webinar: #fbcfe8;
+    --shadow: 0 4px 20px rgba(167, 139, 250, 0.12);
+    --shadow-lg: 0 8px 32px rgba(167, 139, 250, 0.22);
+  }
+  [data-theme="dark"] {
+    --bg: #1a1825; --card: #252236; --card-hover: #2d2942;
+    --text: #e8e5f5; --text-muted: #9d99b5; --border: #35304a;
+    --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #2d2642;
+    --theory: #166534; --practice: #713f12; --club: #7c2d12; --webinar: #831843;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3); --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+  body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg); min-height: 100vh; color: var(--text); line-height: 1.5; }
+
+  /* Сайдбар */
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--card); border-right: 1px solid var(--border); padding: 20px 12px; overflow-y: auto; z-index: 100; transition: transform 0.3s; }
+  .sidebar::-webkit-scrollbar { width: 6px; } .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .logo { display: flex; align-items: center; gap: 10px; padding: 8px 12px 20px; font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; cursor: pointer; color: var(--text); font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; text-decoration: none; transition: all 0.2s; }
+  .nav-item:hover { background: var(--card-hover); transform: translateX(3px); }
+  .nav-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+  .nav-item .nav-icon { font-size: 1.15rem; width: 24px; text-align: center; }
+  .nav-section { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); padding: 16px 14px 6px; font-weight: 700; }
+
+  /* Main */
+  .main { margin-left: 260px; padding: 24px; max-width: 1400px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+  .topbar h1 { font-size: 1.8rem; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .icon-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .menu-toggle { display: none; }
+
+  /* Views */
+  .view { display: none; animation: fadeIn 0.4s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card { background: var(--card); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all 0.3s; }
+  .card:hover { box-shadow: var(--shadow-lg); }
+  .card h2 { font-size: 1.2rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .card h2 .icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: var(--primary-light); }
+  .full-width { grid-column: 1 / -1; }
+
+  /* Кнопки */
+  button { font-family: inherit; }
+  .
+  btn { padding: 10px 18px; border: none; border-radius: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+  .btn-soft:hover { transform: translateY(-2px); }
+  .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+  .btn-block { width: 100%; justify-content: center; }
+
+  /* Календарь */
+  .calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .calendar-header { text-align: center; font-weight: 700; color: var(--text-muted); padding: 10px 0; font-size: 0.85rem; text-transform: uppercase; }
+  .calendar-cell { background: var(--card-hover); border-radius: 12px; min-height: 110px; padding: 8px; display: flex; flex-direction: column; border: 1px solid transparent; transition: all 0.2s; }
+  .calendar-cell:hover { border-color: var(--primary); transform: scale(1.02); z-index: 10; }
+  .calendar-cell.other-month { opacity: 0.3; }
+  .calendar-cell.today { border: 2px solid var(--primary); }
+  .cal-date { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+  .cal-event { padding: 6px; border-radius: 8px; margin-bottom: 4px; cursor: pointer; font-size: 0.75rem; font-weight: 600; position: relative; transition: all 0.2s; }
+  .cal-event:hover { transform: scale(1.03); filter: brightness(0.95); }
+  .cal-event.completed { opacity: 0.5; text-decoration: line-through; }
+  .cal-event.theory { background: var(--theory); color: var(--text); }
+  .cal-event.practice { background: var(--practice); color: var(--text); }
+  .cal-event.club { background: var(--club); color: var(--text); }
+  .cal-event.webinar { background: var(--webinar); color: var(--text); }
+  .cal-event .ev-title { font-size: 0.75rem; line-height: 1.2; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cal-event .ev-time { font-size: 0.65rem; opacity: 0.8; margin-top: 2px; }
+
+  /* Модалки */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; backdrop-filter: blur(4px); }
+  .modal-backdrop.active { display: flex; }
+  .modal { background: var(--card); border-radius: 24px; padding: 28px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: modalIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  @keyframes modalIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal h3 { margin-bottom: 16px; font-size: 1.4rem; display: flex; justify-content: space-between; align-items: center; }
+  .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+  /* Тесты */
+  .test-question { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; line-height: 1.4; }
+  .test-options { display: flex; flex-direction: column; gap: 10px; }
+  .test-option { padding: 14px 18px; border: 2px solid var(--border); border-radius: 14px; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; background: var(--card); }
+  .test-option:hover { border-color: var(--primary); background: var(--primary-light); }
+  .test-option.correct { border-color: var(--success); background: rgba(52,211,153,0.15); font-weight: 600; }
+  .test-option.wrong { border-color: var(--danger); background: rgba(251,113,133,0.15); }
+  .test-option.disabled { pointer-events: none; opacity: 0.6; }
+  /* Пустые состояния */
+  .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 0.9rem; }
+  .empty-state .emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; opacity: 0.6; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 99; display: none; }
+  .overlay.active { display: block; }
+
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); box-shadow: 0 0 40px rgba(0,0,0,0.2); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 16px; }
+    .menu-toggle { display: flex; }
+    .calendar-grid { gap: 4px; }
+    .calendar-cell { min-height: 80px; padding: 4px; }
+    .cal-date { font-size: 0.9rem; }
+    .cal-event .ev-title { font-size: 0.65rem; -webkit-line-clamp: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">🎓 ЕГЭ-Хаб v4</div>
+  <div class="nav-section">Главное</div>
+  <a class="nav-item active" onclick="showView('calendar', this)"><span class="nav-icon">📅</span><span>Календарь</span></a>
+  <a class="nav-item" onclick="showView('progress', this)"><span class="nav-icon">📊</span><span>Мой прогресс</span></a>
+  <div class="nav-section">Учёба</div>
+  <a class="nav-item" onclick="showView('cards', this)"><span class="nav-icon">🃏</span><span>База карточек</span></a>
+  <a class="nav-item" onclick="showView('notes', this)"><span class="nav-icon">📝</span><span>Конспекты</span></a>
+  <div class="nav-section">Настройки</div>
+  <a class="nav-item" onclick="showView('settings', this)"><span class="nav-icon">⚙️</span><span>Настройки</span></a>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="icon-btn menu-toggle" onclick="toggleSidebar()">☰</button>
+      <h1 id="pageTitle">📅 Календарь занятий</h1>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    </div>
+  </div>
+
+  <!-- Календарь -->
+  <div class="view active" id="view-calendar">
+    <div class="card full-width">
+      <div class="calendar-controls">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="filterBtns">
+          <button class="btn btn-primary" data-filter="all">Все предметы</button>
+          <button class="btn btn-soft" data-filter="chem">🧪 Химия</button>
+          <button class="btn btn-soft" data-filter="bio">🧬 Биология</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="icon-btn" onclick="changeMonth(-1)">←</button>
+          <h2 id="monthTitle" style="margin:0;min-width:150px;text-align:center;">Сентябрь 2026</h2>
+          <button class="icon-btn" onclick="changeMonth(1)">→</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:16px; font-size:0.8rem;">
+        <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--theory);margin-right:4px;"></span>Теория</span>
+        <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--practice);margin-right:4px;"></span>Практика</span>
+        <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--club);margin-right:4px;"></span>Клуб/Вебинары</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+  </div>
+
+  <!-- Прогресс -->
+  <div class="view" id="view-progress">
+    <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="card">
+        <h2><span class="icon">🧪</span> Химия</h2>
+        <div style="font-size:2rem;font-weight:800;color:var(--primary-dark);" id="statChem">0 / 0</div>
+        <div class="progress-bar" style="margin-top:12px;height:12px;background:var(--border);border-radius:6px;overflow:hidden;"><div id="barChem" style="height:100%;background:var(--success);width:0%;transition:width 0.5s;"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="icon">🧬</span> Биология</h2>
+        <div style="font-size:2rem;font-weight:800;color:var(--primary-dark);" id="statBio">0 / 0</div>
+        <div class="progress-bar" style="margin-top:12px;height:12px;background:var(--border);border-radius:6px;overflow:hidden;"><div id="barBio" style="height:100%;background:var(--success);width:0%;transition:width 0.5s;"></div></div>
+      </div>
+      <div class="card full-width" style="grid-column:1/-1;">
+        <h2><span class="icon">🏆</span> Итоговые тесты</h2>
+        <p style="color:var(--text-muted);margin-bottom:16px;">Разблокируются после прохождения всех занятий блока</p>
+        <button class="btn btn-soft" id="finalTestBtn" onclick="checkFinalTest()">Проверить доступность</button>
+        <div id="finalTestArea" style="margin-top:16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- База карточек -->
+  <div class="view" id="view-cards">
+    <div class="card full-width">
+      <h2><span class="icon">🃏</span> Все открытые карточки</h2>
+      <div id="cardsContainer"><div class="empty-state">Пройди занятие в календаре, чтобы открыть карточки</div></div>
+    </div>
+  </div>
+
+  <!-- Конспекты -->
+  <div class="view" id="view-notes">
+    <div class="card full-width">
+      <h2><span class="icon">📝</span> Конспекты</h2>
+      <div style="display:flex;gap:8px;margin-bottom:16px;" id="notesTabs">
+        <button class="btn btn-primary" data-subj="chem">🧪 Химия</button>
+        <button class="btn btn-soft" data-subj="bio">🧬 Биология</button>
+      </div>
+      <textarea id="notesArea" style="width:100%;min-height:400px;padding:16px;border:2px solid var(--border);border-radius:14px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text);resize:vertical;" placeholder="Пиши конспект..."></textarea>
+    </div>
+  </div>
+
+  <!-- Настройки -->
+  <div class="view" id="view-settings">
+    <div class="card full-width">
+      <h2><span class="icon">⚙️</span> Настройки</h2>
+      <button class="btn btn-danger" onclick="resetAll()">🗑 Сбросить весь прогресс</button>
+    </div>
+  </div>
+</main>
+
+<!-- Модалка -->
+<div class="modal-backdrop" id="eventModal">
+  <div class="modal">
+    <h3 id="modalTitle">Занятие <button class="modal-close" onclick="closeModal()">✕</button></h3>
+    <div id="modalContent"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const store = {
+  get: (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { console.error(e); } }
+};
+
+/* ДАННЫЕ РАСПИСАНИЯ */
+const BASE_YEAR = 2026;
+const BASE_MONTH = 8; // Сентябрь (0-индексация)
+
+const scheduleData = [
+  // ХИМИЯ
+  { m: 8, d: 16, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Периодический закон.',
+    cards: [{q: 'Современная формулировка периодического закона?', a: 'Свойства элементов и их соединений находятся в периодической зависимости от заряда ядра атома.'}, {q: 'Как изменяются металлические свойства по периоду?', a: 'Слева направо усиливаются неметаллические, металлические ослабевают.'}],
+    test: [{q: 'Кто открыл периодический закон?', options: ['Менделеев', 'Ломоносов', 'Бутлеров', 'Резерфорд'], correct: 0}]
+  },
+  { m: 8, d: 18, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Химическая реакция. Классификация реакций. Скорость реакции.',
+    cards: [{q: 'Что такое скорость химической реакции?', a: 'Изменение концентрации реагирующих веществ в единицу времени.'}],
+   test: [{q: 'Какая реакция является реакцией соединения?', options: ['A + B = AB', 'AB = A + B', 'A + BC = AC + B', 'AB + CD = AD + CB'], correct: 0}]
+  },
+  { m: 8, d: 19, subj: 'chem', type: 'theory', time: '16:00', title: 'Теория №11, №12', desc: 'Строение атома. Электронные оболочки. Валентность. Степень окисления.', cards: [], test: [] },
+  { m: 8, d: 20, subj: 'chem', type: 'club', time: '', title: 'Клуб учителей', desc: 'Задача 26. Молярная концентрация.', cards: [], test: [] },
+  { m: 8, d: 23, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №11', desc: 'Формулы в химии. Расчеты по уравнению реакции.', cards: [], test: [] },
+  { m: 8, d: 25, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №12', desc: 'Основы ОВР. Электронный баланс.', cards: [], test: [] },
+  { m: 8, d: 26, subj: 'chem', type: 'theory', time: '', title: 'Теория №13, №14', desc: 'Химические свойства кислот, оснований, солей.', cards: [], test: [] },
+  { m: 8, d: 30, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №13', desc: 'Свойства оснований и кислот.', cards: [], test: [] },
+  { m: 9, d: 2, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №14', desc: 'Свойства оснований.', cards: [], test: [] },
+  { m: 9, d: 3, subj: 'chem', type: 'theory', time: '', title: 'Теория №15, №16', desc: 'Свойства кислот. Выход реакции.', cards: [], test: [] },
+  { m: 9, d: 4, subj: 'chem', type: 'club', time: '', title: 'Клуб учителей', desc: 'Задача 28.', cards: [], test: [] },
+  { m: 9, d: 7, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №15', desc: 'Кислоты-окислители.', cards: [], test: [] },
+  { m: 9, d: 9, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №16', desc: 'Выход реакции. Примеси.', cards: [], test: [] },
+  { m: 9, d: 10, subj: 'chem', type: 'theory', time: '', title: 'Теория №17, №18', desc: 'Амфотерность.', cards: [], test: [] },
+  { m: 9, d: 14, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №17', desc: 'Амфотерные оксиды и гидроксиды.', cards: [], test: [] },
+
+  // БИОЛОГИЯ
+  { m: 8, d: 15, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Метаболизм №2', cards: [], test: [] },
+  { m: 8, d: 17, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Матричные реакции №1', cards: [], test: [] },
+  { m: 8, d: 19, subj: 'bio', type: 'theory', time: '', title: 'Теория №11', desc: 'Матричные реакции №2', cards: [], test: [] },
+  { m: 8, d: 19, subj: 'bio', type: 'webinar', time: '16:00', title: 'Экскурсия', desc: 'с Аленой', cards: [], test: [] },
+  { m: 8, d: 22, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №11', desc: 'Биосинтез белка №1', cards: [], test: [] },
+  { m: 8, d: 24, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №12', desc: 'Биосинтез белка №2', cards: [], test: [] },
+  { m: 8, d: 26, subj: 'bio', type: 'webinar', time: '14:00', title: 'Разбор пробника', desc: '№2 с Асей', cards: [], test: [] },
+  { m: 8, d: 28, subj: 'bio', type: 'theory', time: '', title: 'Теория №12', desc: 'Деление клетки №1', cards: [], test: [] },
+  { m: 8, d: 29, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №13', desc: 'Биосинтез белка №3', cards: [], test: [] },
+  { m: 9, d: 1, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №14', desc: 'Деление клетки №1', cards: [], test: [] },
+  { m: 9, d: 3, subj: 'bio', type: 'theory', time: '', title: 'Теория №13', desc: 'Деление клетки №2', cards: [], test: [] },
+  { m: 9, d: 5, subj: 'bio', type: 'theory', time: '', title: 'Теория №14', desc: 'Гаметогенез.', cards: [], test: [] },
+  { m: 9, d: 6, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №15', desc: 'Деление клетки №2', cards: [], test: [] },
+  { m: 9, d: 8, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №16', desc: 'Гаметогенез.', cards: [], test: [] },
+  { m: 9, d: 10, subj: 'bio', type: 'theory', time: '', title: 'Теория №15', desc: 'Онтогенез', cards: [], test: [] },
+  { m: 9, d: 10, subj: 'bio', type: 'webinar', time: '16:00', title: 'Разбор пробника', desc: '№3 с Асей', cards: [], test: [] },
+  { m: 9, d: 12, subj: 'bio', type: 'theory', time: '', title: 'Теория №16', desc: 'Бактерии и вирусы', cards: [], test: [] },
+  { m: 9, d: 13, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №17', desc: 'Онтогенез', cards: [], test: [] },
+];
+
+scheduleData.forEach((e, i) => e.id = i);
+
+/* СОСТОЯНИЕ */
+let completedEvents = store.get('completedEvents', []);
+let notesData = store.get('notesData', { chem: '', bio: '' });
+let currentNoteTab = 'chem';
+let currentDate = new Date(BASE_YEAR, BASE_MONTH, 1);
+let currentFilter = 'all';
+
+/* НАВИГАЦИЯ */
+const titles = { calendar: '📅 Календарь занятий', progress: '📊 Мой прогресс', cards: '🃏 База карточек', notes: '📝 Конспекты', settings: '⚙️ Настройки' };
+function showView(name, el) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const view = $('view-' + name);
+  if (view) view.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  $('pageTitle').textContent = titles[name] || '';
+  if (window.innerWidth <= 900) toggleSidebar();
+  if (name === 'progress') updateStats();
+  if (name === 'cards') renderAllCards();
+}
+function toggleSidebar() { $('sidebar').classList.toggle('open'); $('overlay').classList.toggle('active'); }
+
+/* КАЛЕНДАРЬ */
+function renderCalendar() {
+  const grid = $('calendarGrid');
+  if (!grid) return;
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  $('monthTitle').textContent = ${monthNames[month]} ${year};
+
+  let html = '';
+  ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(d => html += `<div class="calendar-header">${d}</div>`);
+
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const startDayOfWeek = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = lastDay.getDate();
+  const prevMonthLastDay = new Date(year, month, 0).getDate();
+
+  for (let i = 0; i < startDayOfWeek; i++) {
+    const d = prevMonthLastDay - startDayOfWeek + i + 1;
+    html += <div class="calendar-cell other-month"><div class="cal-date">${d}</div></div>;
+  }
+
+  const today = new Date();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = today.getDate() === d && today.getMonth() === month && today.getFullYear() === year;
+    let eventsHtml = '';
+    const dayEvents = scheduleData.filter(e => e.m === month && e.d === d && (currentFilter === 'all' || e.subj === currentFilter));
+    dayEvents.forEach(e => {
+      const isDone = completedEvents.includes(e.id);
+      eventsHtml += `
+        <div class="cal-event ${e.type} ${isDone ? 'completed' : ''}" onclick="openEvent(${e.id})">
+          <div style="display:flex;align-items:center;gap:4px;">
+            ${e.subj === 'chem' ? '🧪' : '🧬'}
+            ${e.time ? <span class="ev-time">${e.time}</span> : ''}
+          </div>
+          <div class="ev-title">${escapeHtml(e.title)}</div>
+        </div>`;
+    });
+    html += `<div class="calendar-cell ${isToday ? 'today' : ''}">
+      <div class="cal-date">${d}</div>
+      ${eventsHtml}
+    </div>`;
+  }
+
+  const totalCells = startDayOfWeek + daysInMonth;
+  const remainder = totalCells % 7;
+  if (remainder > 0) {
+    for (let i = 1; i <= 7 - remainder; i++) {
+      html += <div class="calendar-cell other-month"><div class="cal-date">${i}</div></div>;
+    }
+  }
+  grid.innerHTML = html;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function changeMonth(offset) {
+  currentDate.setMonth(currentDate.getMonth() + offset);
+  renderCalendar();
+}
+
+/* ФИЛЬТР */
+document.querySelectorAll('#filterBtns .btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    currentFilter = e.currentTarget.dataset.filter;
+    document.
+      querySelectorAll('#filterBtns .btn').forEach(b => {
+      b.classList.remove('btn-primary');
+      b.classList.add('btn-soft');
+    });
+    e.currentTarget.classList.remove('btn-soft');
+    e.currentTarget.classList.add('btn-primary');
+    renderCalendar();
+  });
+});
+
+/* МОДАЛКА */
+function openEvent(id) {
+  const e = scheduleData.find(x => x.id === id);
+  if (!e) return;
+  const isDone = completedEvents.includes(id);
+  $('modalTitle').innerHTML = ${e.subj === 'chem' ? '🧪' : '🧬'} ${escapeHtml(e.title)} <button class="modal-close" onclick="closeModal()">✕</button>;
+
+  let html = `
+    <p style="color:var(--text-muted);margin-bottom:16px;">${e.d}.${e.m+1}.${BASE_YEAR} · ${e.time || 'Весь день'}</p>
+    <div style="background:var(--card-hover);padding:16px;border-radius:12px;margin-bottom:20px;">
+      <strong>Тема:</strong> ${escapeHtml(e.desc)}
+    </div>
+  `;
+
+  if (isDone) {
+    html += <div style="color:var(--success);font-weight:600;margin-bottom:16px;text-align:center;">✅ Занятие пройдено!</div>;
+    if (e.cards && e.cards.length > 0) {
+      html += `<h4 style="margin-bottom:8px;">🃏 Карточки по теме:</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          ${e.cards.map(c => `<div style="background:var(--primary-light);padding:12px;border-radius:10px;font-size:0.9rem;"><strong>${escapeHtml(c.q)}</strong><br>${escapeHtml(c.a)}</div>`).join('')}
+        </div>`;
+    }
+    if (e.test && e.test.length > 0) {
+      html += `<h4 style="margin-bottom:8px;">🧪 Тест по теме:</h4>
+        <div id="modalTest">
+          ${e.test.map((t, ti) => `
+            <div class="test-question" style="font-size:1rem;margin-top:16px;">${escapeHtml(t.q)}</div>
+            <div class="test-options" style="margin-top:8px;" data-correct="${t.correct}">
+              ${t.options.map((o, oi) => `<div class="test-option" onclick="checkModalAnswer(this, ${oi})">${escapeHtml(o)}</div>`).join('')}
+            </div>
+          `).join('')}
+        </div>`;
+    }
+    $('modalActions').innerHTML = <button class="btn btn-soft" onclick="unmarkEvent(${id})">↩ Отменить</button>;
+  } else {
+    html += `<div style="text-align:center;padding:20px;">
+      <p style="margin-bottom:16px;color:var(--text-muted);">Отметь занятие, чтобы получить доступ к материалам</p>
+      <button class="btn btn-success btn-block" onclick="markEvent(${id})">✅ Я прошел это занятие</button>
+    </div>`;
+    $('modalActions').innerHTML = '';
+  }
+
+  $('modalContent').innerHTML = html;
+  $('eventModal').classList.add('active');
+}
+
+/* ПРОВЕРКА ОТВЕТА В МОДАЛКЕ */
+function checkModalAnswer(el, selectedIdx) {
+  const container = el.parentElement;
+  if (container.querySelector('.disabled')) return;
+  const correctIdx = parseInt(container.dataset.correct, 10);
+  container.querySelectorAll('.test-option').forEach(o => o.classList.add('disabled'));
+  if (selectedIdx === correctIdx) {
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    container.querySelectorAll('.test-option')[correctIdx].classList.add('correct');
+  }
+}
+
+function markEvent(id) {
+  if (!completedEvents.includes(id)) {
+    completedEvents.push(id);
+    store.set('completedEvents', completedEvents);
+  }
+  openEvent(id);
+  renderCalendar();
+  updateStats();
+}
+function unmarkEvent(id) {
+  completedEvents = completedEvents.filter(x => x !== id);
+  store.set('completedEvents', completedEvents);
+  openEvent(id);
+  renderCalendar();
+  updateStats();
+}
+function closeModal() { $('eventModal').classList.remove('active'); }
+
+/* ПРОГРЕСС */
+function updateStats() {
+  const chemTotal = scheduleData.filter(e => e.subj === 'chem').length;
+  const chemDone = completedEvents.filter(id => (scheduleData.find(e => e.id === id) || {}).subj === 'chem').length;
+  const bioTotal = scheduleData.filter(e => e.subj === 'bio').length;
+  const bioDone = completedEvents.filter(id => (scheduleData.find(e => e.id === id) || {}).subj === 'bio').length;
+
+  if ($('statChem')) $('statChem').textContent = ${chemDone} / ${chemTotal};
+  if ($('barChem')) $('barChem').style.
+    width = chemTotal ? (chemDone / chemTotal * 100) + '%' : '0%';
+  if ($('statBio')) $('statBio').textContent = ${bioDone} / ${bioTotal};
   if ($('barBio')) $('barBio').style.width = bioTotal ? (bioDone / bioTotal * 100) + '%' : '0%';
 }
 
+/* ИТОГОВЫЙ ТЕСТ */
 function checkFinalTest() {
   const chemTotal = scheduleData.filter(e => e.subj === 'chem').length;
   const bioTotal = scheduleData.filter(e => e.subj === 'bio').length;
@@ -11,18 +496,19 @@ function checkFinalTest() {
   
   let html = '';
   if (chemDone === chemTotal && chemTotal > 0) {
-    html += `<div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Химия: все занятия пройдены! Итоговый тест доступен.</div>`;
+    html += <div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Химия: все занятия пройдены! Итоговый тест доступен.</div>;
   } else {
-    html += `<div style="color:var(--text-muted);margin-bottom:8px;">🧪 Химия: пройдено ${chemDone} из ${chemTotal}</div>`;
+    html += <div style="color:var(--text-muted);margin-bottom:8px;">🧪 Химия: пройдено ${chemDone} из ${chemTotal}</div>;
   }
   if (bioDone === bioTotal && bioTotal > 0) {
-    html += `<div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Биология: все занятия пройдены! Итоговый тест доступен.</div>`;
+    html += <div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Биология: все занятия пройдены! Итоговый тест доступен.</div>;
   } else {
-    html += `<div style="color:var(--text-muted);margin-bottom:8px;">🧬 Биология: пройдено ${bioDone} из ${bioTotal}</div>`;
+    html += <div style="color:var(--text-muted);margin-bottom:8px;">🧬 Биология: пройдено ${bioDone} из ${bioTotal}</div>;
   }
   $('finalTestArea').innerHTML = html;
 }
 
+/* БАЗА КАРТОЧЕК */
 function renderAllCards() {
   const container = $('cardsContainer');
   if (!container) return;
@@ -44,6 +530,7 @@ function renderAllCards() {
   `).join('');
 }
 
+/* КОНСПЕКТЫ */
 function switchNoteTab(subj, btn) {
   notesData[currentNoteTab] = $('notesArea').value;
   store.set('notesData', notesData);
@@ -66,6 +553,7 @@ $('notesArea').addEventListener('input', () => {
   store.set('notesData', notesData);
 });
 
+/* ТЕМА */
 function applyTheme() {
   const t = localStorage.getItem('theme') || 'light';
   document.documentElement.setAttribute('data-theme', t);
@@ -77,6 +565,7 @@ function toggleTheme() {
   applyTheme();
 }
 
+/* СБРОС */
 function resetAll() {
   if (!confirm('Удалить весь прогресс и конспекты?')) return;
   completedEvents = [];
@@ -89,6 +578,7 @@ function resetAll() {
   alert('Прогресс сброшен!');
 }
 
+/* ИНИЦИАЛИЗАЦИЯ */
 function init() {
   applyTheme();
   renderCalendar();
