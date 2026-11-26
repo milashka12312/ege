@@ -1,0 +1,107 @@
+width = chemTotal ? (chemDone / chemTotal * 100) + '%' : '0%';
+  if ($('statBio')) $('statBio').textContent = ${bioDone} / ${bioTotal};
+  if ($('barBio')) $('barBio').style.width = bioTotal ? (bioDone / bioTotal * 100) + '%' : '0%';
+}
+
+/* ИТОГОВЫЙ ТЕСТ */
+function checkFinalTest() {
+  const chemTotal = scheduleData.filter(e => e.subj === 'chem').length;
+  const bioTotal = scheduleData.filter(e => e.subj === 'bio').length;
+  const chemDone = completedEvents.filter(id => (scheduleData.find(e => e.id === id) || {}).subj === 'chem').length;
+  const bioDone = completedEvents.filter(id => (scheduleData.find(e => e.id === id) || {}).subj === 'bio').length;
+  
+  let html = '';
+  if (chemDone === chemTotal && chemTotal > 0) {
+    html += <div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Химия: все занятия пройдены! Итоговый тест доступен.</div>;
+  } else {
+    html += <div style="color:var(--text-muted);margin-bottom:8px;">🧪 Химия: пройдено ${chemDone} из ${chemTotal}</div>;
+  }
+  if (bioDone === bioTotal && bioTotal > 0) {
+    html += <div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Биология: все занятия пройдены! Итоговый тест доступен.</div>;
+  } else {
+    html += <div style="color:var(--text-muted);margin-bottom:8px;">🧬 Биология: пройдено ${bioDone} из ${bioTotal}</div>;
+  }
+  $('finalTestArea').innerHTML = html;
+}
+
+/* БАЗА КАРТОЧЕК */
+function renderAllCards() {
+  const container = $('cardsContainer');
+  if (!container) return;
+  const allCards = [];
+  scheduleData.forEach(e => {
+    if (completedEvents.includes(e.id) && e.cards && e.cards.length > 0) {
+      e.cards.forEach(c => allCards.push({ ...c, subj: e.subj, event: e.title }));
+    }
+  });
+  if (allCards.length === 0) {
+    container.innerHTML = '<div class="empty-state">Пройди занятие в календаре, чтобы открыть карточки</div>';
+    return;
+  }
+  container.innerHTML = allCards.map(c => `
+    <div style="background:var(--card-hover);padding:16px;border-radius:12px;margin-bottom:10px;border-left:4px solid var(--primary);">
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px;">${c.subj === 'chem' ? '🧪' : '🧬'} ${escapeHtml(c.event)}</div>
+      <strong>${escapeHtml(c.q)}</strong><br>${escapeHtml(c.a)}
+    </div>
+  `).join('');
+}
+
+/* КОНСПЕКТЫ */
+function switchNoteTab(subj, btn) {
+  notesData[currentNoteTab] = $('notesArea').value;
+  store.set('notesData', notesData);
+  currentNoteTab = subj;
+  document.querySelectorAll('#notesTabs .btn').forEach(b => {
+    b.classList.remove('btn-primary');
+    b.classList.add('btn-soft');
+  });
+  if (btn) {
+    btn.classList.remove('btn-soft');
+    btn.classList.add('btn-primary');
+  }
+  $('notesArea').value = notesData[subj] || '';
+}
+document.querySelectorAll('#notesTabs .btn').forEach(btn => {
+  btn.addEventListener('click', (e) => switchNoteTab(e.currentTarget.dataset.subj, e.currentTarget));
+});
+$('notesArea').addEventListener('input', () => {
+  notesData[currentNoteTab] = $('notesArea').value;
+  store.set('notesData', notesData);
+});
+
+/* ТЕМА */
+function applyTheme() {
+  const t = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  if ($('themeBtn')) $('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const cur = localStorage.getItem('theme') || 'light';
+  localStorage.setItem('theme', cur === 'dark' ? 'light' : 'dark');
+  applyTheme();
+}
+
+/* СБРОС */
+function resetAll() {
+  if (!confirm('Удалить весь прогресс и конспекты?')) return;
+  completedEvents = [];
+  store.set('completedEvents', []);
+  store.set('notesData', { chem: '', bio: '' });
+  notesData = { chem: '', bio: '' };
+  renderCalendar();
+  updateStats();
+  $('notesArea').value = '';
+  alert('Прогресс сброшен!');
+}
+
+/* ИНИЦИАЛИЗАЦИЯ */
+function init() {
+  applyTheme();
+  renderCalendar();
+  updateStats();
+  $('notesArea').value = notesData['chem'] || '';
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
