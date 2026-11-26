@@ -90,6 +90,11 @@
   .stat-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
   .stat-item .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
   .stat-item .value { font-size: 1.8rem; font-weight: 800; }
+  
+  /* Стили для ввода пробников */
+  .exam-score-input { display: flex; gap: 8px; margin-top: 10px; }
+  .exam-score-input input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; outline: none; }
+  .exam-score-input input:focus { border-color: var(--primary); }
 
   .error-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border-left: 4px solid var(--danger); margin-bottom: 12px; }
   .error-item.bio { border-left-color: var(--success); }
@@ -223,6 +228,26 @@
   <div class="view" id="view-stats">
     <div class="stats-grid">
       <div class="card">
+        <h2><span class="icon">📝</span> Пробники</h2>
+        <div class="stat-item">
+          <div class="label">Средний балл (Химия)</div>
+          <div class="value" id="avgChemVal">—</div>
+          <div class="exam-score-input">
+            <input type="number" id="chemExamInput" placeholder="Балл (0-100)" min="0" max="100">
+            <button class="btn btn-soft" onclick="addChemExam()">+</button>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="label">Средний балл (Биология)</div>
+          <div class="value" id="avgBioVal">—</div>
+          <div class="exam-score-input">
+            <input type="number" id="bioExamInput" placeholder="Балл (0-100)" min="0" max="100">
+            <button class="btn btn-soft" onclick="addBioExam()">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <h2><span class="icon">📊</span> Активность</h2>
         <div class="stat-item">
           <div class="label">Пройдено занятий</div>
@@ -324,6 +349,8 @@ let currentFilter = 'all';
 let totalStudyTime = store.get('totalStudyTime', 0);
 let errorsLog = store.get('errorsLog', []);
 let streakDays = store.get('streakDays', {});
+let chemExamScores = store.get('chemExamScores', []);
+let bioExamScores = store.get('bioExamScores', []);
 
 function showView(name, el) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -517,18 +544,10 @@ function renderStreak() {
     last30Days.push(d);
   }
 
-  let streakActive = true;
   last30Days.forEach(d => {
     const dateStr = d.toISOString().split('T')[0];
     const isDone = streakDays[dateStr];
     const isToday = dateStr === today.toISOString().split('T')[0];
-
-    if (!isDone && !isToday && streakActive) {
-        // Не сбрасываем, просто считаем визуально
-    }
-    if (!isDone && !isToday) {
-        // Просто для визуала
-    }
 
     const div = document.createElement('div');
     div.className = `streak-day ${isDone ? 'done' : ''} ${isToday ? 'today' : ''}`;
@@ -602,9 +621,8 @@ function resetExamTimer() {
   $('examBtn').className = 'btn btn-primary';
 }
 
-// КАЛЬКУЛЯТОР 2027 - БАЛЛЫ ПО ЗАДАНИЯМ (ПО СПЕЦИФИКАЦИИ ФИПИ)
-const chemTasks = [1,1,1,1,1,2,2,2,1,1,1,1,1,2,2,1,1,1,1,1,1,2,2,2,1,1,1,1,2,2,4,5,3,4]; // 34 задания, 56 первичных
-const bioTasks = [1,2,1,1,1,2,2,2,1,2,2,2,1,2,2,2,2,2,2,2,1,3,3,3,3,4,3,3]; // 28 заданий, 57 первичных
+const chemTasks = [1,1,1,1,1,2,2,2,1,1,1,1,1,2,2,1,1,1,1,1,1,2,2,2,1,1,1,1,2,2,4,5,3,4];
+const bioTasks = [1,2,1,1,1,2,2,2,1,2,2,2,1,2,2,2,2,2,2,2,1,3,3,3,3,4,3,3];
 
 function renderTaskInputs() {
   const subj = $('calcSubj').value;
@@ -635,9 +653,6 @@ function calculateScore() {
     totalPrimary += Math.min(val, maxScore);
   });
 
-  // Шкала перевода (усредненная по спецификации 2027)
-  // Для химии: 56 первичных -> 100 тестовых
-  // Для биологии: 57 первичных -> 100 тестовых
   let secondary = 0;
   if (subj === 'chem') {
       if (totalPrimary >= 54) secondary = 100;
@@ -696,11 +711,37 @@ function deleteError(i) {
   renderErrors();
 }
 
+function addChemExam() {
+  const v = parseInt($('chemExamInput').value);
+  if (!isNaN(v) && v >= 0 && v <= 100) {
+    chemExamScores.push(v);
+    store.set('chemExamScores', chemExamScores);
+    $('chemExamInput').value = '';
+    updateStatsView();
+  }
+}
+
+function addBioExam() {
+  const v = parseInt($('bioExamInput').value);
+  if (!isNaN(v) && v >= 0 && v <= 100) {
+    bioExamScores.push(v);
+    store.set('bioExamScores', bioExamScores);
+    $('bioExamInput').value = '';
+    updateStatsView();
+  }
+}
+
 function updateStatsView() {
-  $('totalDone').textContent = completedEvents.length;
+  const avgChem = chemExamScores.length ? Math.round(chemExamScores.reduce((a,b)=>a+b,0) / chemExamScores.length) : '—';
+  const avgBio = bioExamScores.length ? Math.round(bioExamScores.reduce((a,b)=>a+b,0) / bioExamScores.length) : '—';
+  
+  if($('avgChemVal')) $('avgChemVal').textContent = avgChem;
+  if($('avgBioVal')) $('avgBioVal').textContent = avgBio;
+  if($('totalDone')) $('totalDone').textContent = completedEvents.length;
+  
   let h = Math.floor(totalStudyTime / 3600);
   let m = Math.floor((totalStudyTime % 3600) / 60);
-  $('totalTime').textContent = `${h}ч ${m}м`;
+  if($('totalTime')) $('totalTime').textContent = `${h}ч ${m}м`;
 }
 
 const notesArea = $('notesArea');
