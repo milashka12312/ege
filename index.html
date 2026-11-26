@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎓 ЕГЭ-Хаб — Максимум пользы</title>
+<title>🎓 ЕГЭ-Хаб — Твой штаб</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <style>
   :root {
@@ -48,6 +48,7 @@
   .btn-primary:hover { background: var(--primary-dark); }
   .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
   .btn-soft:hover { opacity: 0.8; }
+  .btn-danger { background: var(--danger); color: white; }
   .btn-success { background: var(--success); color: white; }
 
   /* Календарь */
@@ -78,6 +79,10 @@
   /* Секундомер */
   .timer-display { font-size: 4rem; font-weight: 800; color: var(--primary-dark); text-align: center; margin: 20px 0; font-variant-numeric: tabular-nums; }
 
+  /* Симулятор экзамена */
+  .exam-timer { font-size: 5rem; font-weight: 800; color: var(--text); text-align: center; font-variant-numeric: tabular-nums; margin: 20px 0; }
+  .exam-timer.warning { color: var(--warning); }
+
   /* Статистика */
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .stat-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
@@ -87,18 +92,20 @@
   .input-group input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; outline: none; }
   .input-group input:focus { border-color: var(--primary); }
 
-  /* Библиотека */
-  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .lib-card { background: var(--card-hover); padding: 20px; border-radius: 12px; border: 1px solid var(--border); border-left: 4px solid var(--primary); }
-  .lib-card h4 { margin-bottom: 8px; font-size: 1.05rem; }
-  .lib-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+  /* Журнал ошибок */
+  .error-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border-left: 4px solid var(--danger); margin-bottom: 12px; }
+  .error-item .subj { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+  .error-item .err-text { font-weight: 600; margin-bottom: 8px; }
+  .error-item .err-fix { font-size: 0.9rem; color: var(--text-muted); background: var(--bg); padding: 10px; border-radius: 8px; }
 
-  /* Тренажер */
-  .quiz-card { background: var(--card-hover); padding: 40px 20px; border-radius: 20px; text-align: center; border: 2px solid var(--border); cursor: pointer; position: relative; min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  .quiz-card .q-text { font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; }
-  .quiz-card .a-text { font-size: 1.1rem; color: var(--success); font-weight: 700; display: none; margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border); }
-  .quiz-card.revealed .a-text { display: block; }
-  .quiz-card .hint { font-size: 0.85rem; color: var(--text-muted); position: absolute; bottom: 15px; }
+  /* Трекер привычек */
+  .streak-container { text-align: center; padding: 20px; }
+  .streak-count { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .streak-label { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; }
+  .checkin-grid { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .checkin-day { width: 48px; height: 48px; border-radius: 12px; background: var(--card-hover); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
+  .checkin-day.done { background: var(--success); color: white; border-color: var(--success); }
+  .checkin-day.today { border-color: var(--primary); }
 
   /* Заметки */
   textarea { width: 100%; min-height: 300px; padding: 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.05rem; font-family: inherit; resize: vertical; outline: none; }
@@ -116,13 +123,16 @@
 
 <aside class="sidebar" id="sidebar">
   <div class="logo">🎓 ЕГЭ-Хаб</div>
-  <div class="nav-section">Планирование</div>
+  <div class="nav-section">Инструменты</div>
   <div class="nav-item active" onclick="showView('calendar', this)"><span class="nav-icon">📅</span> Календарь</div>
   <div class="nav-item" onclick="showView('timer', this)"><span class="nav-icon">⏱️</span> Секундомер</div>
-  <div class="nav-section">Прокачка</div>
-  <div class="nav-item" onclick="showView('library', this)"><span class="nav-icon">📚</span> Шпаргалки</div>
-  <div class="nav-item" onclick="showView('trainer', this)"><span class="nav-icon">🧠</span> Тренажер</div>
+  <div class="nav-item" onclick="showView('exam', this)"><span class="nav-icon">🎯</span> Симулятор экзамена</div>
+  <div class="nav-item" onclick="showView('habits', this)"><span class="nav-icon">🔥</span> Трекер привычек</div>
+  
+  <div class="nav-section">Работа над ошибками</div>
+  <div class="nav-item" onclick="showView('errors', this)"><span class="nav-icon">📉</span> Журнал ошибок</div>
   <div class="nav-item" onclick="showView('notes', this)"><span class="nav-icon">📝</span> Мои заметки</div>
+  
   <div class="nav-section">Аналитика</div>
   <div class="nav-item" onclick="showView('stats', this)"><span class="nav-icon">📊</span> Статистика</div>
   <div class="nav-item" onclick="showView('goals', this)"><span class="nav-icon">🎯</span> Мои цели</div>
@@ -167,65 +177,50 @@
     </div>
   </div>
 
-  <!-- ШПАРГАЛКИ -->
-  <div class="view" id="view-library">
+  <!-- СИМУЛЯТОР ЭКЗАМЕНА -->
+  <div class="view" id="view-exam">
     <div class="card">
-      <h2><span class="icon">📚</span> Экспресс-шпаргалки</h2>
-      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Только самое важное и сложное. Идеально для быстрого повторения.</p>
-      
-      <h3 style="margin-bottom:12px;font-size:1.1rem;color:var(--primary-dark);">🧪 Химия</h3>
-      <div class="lib-grid" style="margin-bottom:32px;">
-        <div class="lib-card">
-          <h4>Задача 34 (Массовая доля)</h4>
-          <p>w = (m_вещества / m_раствора) * 100%<br>m_раствора = m_вещества + m_растворителя (воды)</p>
-        </div>
-        <div class="lib-card">
-          <h4>Задача 28 (Выход продукта)</h4>
-          <p>η (выход) = (m_практическая / m_теоретическая) * 100%<br>В задаче всегда нужно найти теоретическую массу по уравнению.</p>
-        </div>
-        <div class="lib-card">
-          <h4>Гидролиз солей</h4>
-          <p>Сильное основание + сильная кислота = нейтральная среда.<br>Слабое основание + сильная кислота = кислая среда.<br>Сильное основание + слабая кислота = щелочная среда.</p>
-        </div>
-      </div>
-
-      <h3 style="margin-bottom:12px;font-size:1.1rem;color:var(--primary-dark);">🧬 Биология</h3>
-      <div class="lib-grid">
-        <div class="lib-card">
-          <h4>Законы Менделя</h4>
-          <p>1-й: Единообразие гибридов 1 поколения.<br>2-й: Расщепление 3:1 по фенотипу.<br>3-й: Независимое наследование (9:3:3:1).</p>
-        </div>
-        <div class="lib-card">
-          <h4>Энергетический обмен</h4>
-          <p>1. Подготовительный (в лизосомах, без АТФ)<br>2. Гликолиз (бескислородный, 2 АТФ)<br>3. Кислородный этап (в митохондриях, 36 АТФ)</p>
-        </div>
+      <h2><span class="icon">🎯</span> Симулятор экзамена</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Почувствуй атмосферу реального ЕГЭ. Таймер на 3 часа 55 минут.</p>
+      <div class="exam-timer" id="examDisplay">03:55:00</div>
+      <div style="display:flex;gap:12px;justify-content:center;">
+        <button class="btn btn-primary" onclick="startExamTimer()" id="examBtn">Начать экзамен</button>
+        <button class="btn btn-soft" onclick="resetExamTimer()">Сброс</button>
       </div>
     </div>
   </div>
 
-  <!-- ТРЕНАЖЕР -->
-  <div class="view" id="view-trainer">
+  <!-- ТРЕКЕР ПРИВЫЧЕК -->
+  <div class="view" id="view-habits">
     <div class="card">
-      <h2><span class="icon">🧠</span> Интерактивный тренажер</h2>
-      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Нажми на карточку, чтобы увидеть ответ. Проверь себя!</p>
+      <h2><span class="icon">🔥</span> Трекер подготовки</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Отмечай каждый день, когда позанимался. Не разрывай цепочку!</p>
       
-      <div class="quiz-card" onclick="this.classList.toggle('revealed')" style="margin-bottom:16px;">
-        <div class="q-text">Что такое изотопы?</div>
-        <div class="a-text">Атомы одного химического элемента, имеющие одинаковый заряд ядра, но разное массовое число (разное количество нейтронов).</div>
-        <div class="hint">Нажми, чтобы перевернуть</div>
+      <div class="streak-container">
+        <div class="streak-count" id="streakCount">0</div>
+        <div class="streak-label">дней подряд</div>
+        <div class="checkin-grid" id="checkinGrid"></div>
       </div>
+    </div>
+  </div>
 
-      <div class="quiz-card" onclick="this.classList.toggle('revealed')" style="margin-bottom:16px;">
-        <div class="q-text">В чем отличие митоза от мейоза?</div>
-        <div class="a-text">Митоз — образование 2 клеток с диплоидным набором (для роста). Мейоз — образование 4 гаплоидных клеток (для размножения).</div>
-        <div class="hint">Нажми, чтобы перевернуть</div>
+  <!-- ЖУРНАЛ ОШИБОК -->
+  <div class="view" id="view-errors">
+    <div class="card">
+      <h2><span class="icon">📉</span> Работа над ошибками</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Записывай сюда свои ошибки. Перед экзаменом читай только это!</p>
+      
+      <div style="margin-bottom:24px;">
+        <select id="errSubj" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-bottom:8px;width:100%;">
+          <option value="chem">🧪 Химия</option>
+          <option value="bio">🧬 Биология</option>
+        </select>
+        <input type="text" id="errText" placeholder="В чем ошибся? (например: забыл про катализатор)" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-bottom:8px;">
+        <textarea id="errFix" placeholder="Правильное решение / правило..." style="width:100%;min-height:80px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-bottom:8px;"></textarea>
+        <button class="btn btn-primary" onclick="addError()">Добавить в журнал</button>
       </div>
-
-      <div class="quiz-card" onclick="this.classList.toggle('revealed')">
-        <div class="q-text">Какое правило используют для расстановки коэффициентов в ОВР?</div>
-        <div class="a-text">Метод электронного баланса. Число отданных электронов должно быть равно числу принятых.</div>
-        <div class="hint">Нажми, чтобы перевернуть</div>
-      </div>
+      
+      <div id="errorsList"></div>
     </div>
   </div>
 
@@ -233,7 +228,7 @@
   <div class="view" id="view-notes">
     <div class="card">
       <h2><span class="icon">📝</span> Личный дневник</h2>
-      <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.95rem;">Записывай сюда свои ошибки, инсайты или планы на завтра. Текст сохраняется автоматически.</p>
+      <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.95rem;">Записывай сюда свои мысли, планы, инсайты. Сохраняется автоматически.</p>
       <textarea id="notesArea" placeholder="Сегодня я понял, что..."></textarea>
     </div>
   </div>
@@ -359,6 +354,8 @@ let chemScores = store.get('chemScores', []);
 let bioScores = store.get('bioScores', []);
 let totalStudyTime = store.get('totalStudyTime', 0);
 let goals = store.get('goals', { chem: 0, bio: 0 });
+let errorsLog = store.get('errorsLog', []);
+let habits = store.get('habits', {});
 
 function showView(name, el) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -367,9 +364,10 @@ function showView(name, el) {
   el.classList.add('active');
   const titles = { 
     calendar: '📅 Календарь занятий', 
-    timer: '⏱️ Хронометр подготовки', 
-    library: '📚 Экспресс-шпаргалки', 
-    trainer: '🧠 Тренажер', 
+    timer: '⏱️ Хронометр', 
+    exam: '🎯 Симулятор экзамена',
+    habits: '🔥 Трекер привычек',
+    errors: '📉 Журнал ошибок',
     notes: '📝 Мои заметки',
     stats: '📊 Статистика',
     goals: '🎯 Мои цели'
@@ -377,6 +375,8 @@ function showView(name, el) {
   $('pageTitle').textContent = titles[name];
   if (name === 'stats') updateStatsView();
   if (name === 'goals') updateGoalsView();
+  if (name === 'errors') renderErrors();
+  if (name === 'habits') renderHabits();
   if (window.innerWidth <= 768) $('sidebar').classList.remove('open');
 }
 
@@ -533,6 +533,117 @@ function saveTimerSession() {
   }
 }
 
+// СИМУЛЯТОР ЭКЗАМЕНА
+let examSeconds = 3 * 3600 + 55 * 60;
+let examInterval = null;
+let isExamRunning = false;
+
+function startExamTimer() {
+  if (isExamRunning) {
+    clearInterval(examInterval);
+    $('examBtn').textContent = 'Продолжить';
+    $('examBtn').className = 'btn btn-primary';
+  } else {
+    examInterval = setInterval(() => {
+      examSeconds--;
+      if (examSeconds <= 0) {
+        clearInterval(examInterval);
+        isExamRunning = false;
+        $('examBtn').textContent = 'Время вышло!';
+        $('examDisplay').classList.add('warning');
+        return;
+      }
+      let h = Math.floor(examSeconds / 3600);
+      let m = Math.floor((examSeconds % 3600) / 60);
+      let s = examSeconds % 60;
+      $('examDisplay').textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      
+      if (examSeconds < 1800) $('examDisplay').classList.add('warning');
+      else $('examDisplay').classList.remove('warning');
+    }, 1000);
+    $('examBtn').textContent = 'Пауза';
+    $('examBtn').className = 'btn btn-soft';
+  }
+  isExamRunning = !isExamRunning;
+}
+
+function resetExamTimer() {
+  clearInterval(examInterval);
+  isExamRunning = false;
+  examSeconds = 3 * 3600 + 55 * 60;
+  $('examDisplay').textContent = '03:55:00';
+  $('examDisplay').classList.remove('warning');
+  $('examBtn').textContent = 'Начать экзамен';
+  $('examBtn').className = 'btn btn-primary';
+}
+
+// ТРЕКЕР ПРИВЫЧЕК
+function renderHabits() {
+  const grid = $('checkinGrid');
+  grid.innerHTML = '';
+  const today = new Date();
+  let streak = 0;
+  
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const dateStr = d.toISOString().split('T')[0];
+    const isDone = habits[dateStr];
+    
+    if (isDone) streak++;
+    else if (i !== 0) streak = 0;
+
+    const div = document.createElement('div');
+    div.className = `checkin-day ${isDone ? 'done' : ''} ${i === 0 ? 'today' : ''}`;
+    div.textContent = d.getDate();
+    div.onclick = () => toggleHabit(dateStr);
+    grid.appendChild(div);
+  }
+  $('streakCount').textContent = streak;
+}
+
+function toggleHabit(dateStr) {
+  habits[dateStr] = !habits[dateStr];
+  store.set('habits', habits);
+  renderHabits();
+}
+
+// ЖУРНАЛ ОШИБОК
+function addError() {
+  const subj = $('errSubj').value;
+  const text = $('errText').value.trim();
+  const fix = $('errFix').value.trim();
+  if (!text) return alert('Введите суть ошибки');
+  
+  errorsLog.unshift({ subj, text, fix, date: new Date().toLocaleDateString() });
+  store.set('errorsLog', errorsLog);
+  $('errText').value = '';
+  $('errFix').value = '';
+  renderErrors();
+}
+
+function renderErrors() {
+  const list = $('errorsList');
+  if (errorsLog.length === 0) {
+    list.innerHTML = '<p style="color:var(--text-muted);text-align:center;">Пока нет записей. Это отличный знак!</p>';
+    return;
+  }
+  list.innerHTML = errorsLog.map((err, i) => `
+    <div class="error-item">
+      <div class="subj">${err.subj === 'chem' ? '🧪 Химия' : '🧬 Биология'} · ${err.date}</div>
+      <div class="err-text">${err.text}</div>
+      <div class="err-fix">${err.fix || 'Решение не указано'}</div>
+      <button class="btn btn-danger" style="margin-top:8px;padding:4px 8px;font-size:0.8rem;" onclick="deleteError(${i})">Удалить</button>
+    </div>
+  `).join('');
+}
+
+function deleteError(i) {
+  errorsLog.splice(i, 1);
+  store.set('errorsLog', errorsLog);
+  renderErrors();
+}
+
 // СТАТИСТИКА
 function addChemScore() {
   const v = parseInt($('chemInput').value);
@@ -610,7 +721,6 @@ function updateGoalsView() {
   $('goalStatus').innerHTML = status;
 }
 
-// ИНИЦИАЛИЗАЦИЯ
 document.addEventListener('DOMContentLoaded', () => {
   renderCalendar();
   updateStatsView();
