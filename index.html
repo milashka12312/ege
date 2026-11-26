@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎓 ЕГЭ-Хаб — Твой штаб</title>
+<title>🎓 ЕГЭ-Хаб — Визуальный штаб</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <style>
   :root {
@@ -17,6 +17,7 @@
     --bg: #1a1825; --card: #252236; --card-hover: #2d2942;
     --text: #e8e5f5; --text-muted: #9d99b5; --border: #35304a;
     --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #2d2642;
+    --success: #34d399; --danger: #fb7185; --warning: #fbbf24;
     --shadow: 0 4px 20px rgba(0,0,0,0.3);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
@@ -76,6 +77,17 @@
   .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
 
+  /* Визуал (Таблицы) */
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .tab { padding: 8px 16px; cursor: pointer; font-weight: 600; color: var(--text-muted); border-radius: 8px; }
+  .tab.active { background: var(--primary-light); color: var(--primary-dark); }
+  .table-content { display: none; }
+  .table-content.active { display: block; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--card-hover); font-weight: 700; color: var(--text-muted); }
+  .visual-scheme { background: var(--card-hover); padding: 20px; border-radius: 12px; margin-top: 16px; text-align: center; font-family: monospace; font-size: 1.1rem; }
+
   /* Секундомер */
   .timer-display { font-size: 4rem; font-weight: 800; color: var(--primary-dark); text-align: center; margin: 20px 0; font-variant-numeric: tabular-nums; }
 
@@ -94,18 +106,20 @@
 
   /* Журнал ошибок */
   .error-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border-left: 4px solid var(--danger); margin-bottom: 12px; }
+  .error-item.bio { border-left-color: var(--success); }
   .error-item .subj { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
   .error-item .err-text { font-weight: 600; margin-bottom: 8px; }
   .error-item .err-fix { font-size: 0.9rem; color: var(--text-muted); background: var(--bg); padding: 10px; border-radius: 8px; }
 
   /* Трекер привычек */
-  .streak-container { text-align: center; padding: 20px; }
-  .streak-count { font-size: 4rem; font-weight: 800; color: var(--primary); }
-  .streak-label { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; }
-  .checkin-grid { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
-  .checkin-day { width: 48px; height: 48px; border-radius: 12px; background: var(--card-hover); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
-  .checkin-day.done { background: var(--success); color: white; border-color: var(--success); }
-  .checkin-day.today { border-color: var(--primary); }
+  .streak-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding: 16px; background: var(--primary-light); border-radius: 12px; }
+  .streak-fire { font-size: 2rem; }
+  .streak-text { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); }
+  .habit-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .habit-day { background: var(--card-hover); border: 2px solid var(--border); border-radius: 12px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-weight: 600; color: var(--text-muted); transition: 0.2s; }
+  .habit-day.done { background: var(--success); color: white; border-color: var(--success); }
+  .habit-day.today { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+  .habit-day .date-num { font-size: 1.2rem; }
 
   /* Заметки */
   textarea { width: 100%; min-height: 300px; padding: 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.05rem; font-family: inherit; resize: vertical; outline: none; }
@@ -129,7 +143,8 @@
   <div class="nav-item" onclick="showView('exam', this)"><span class="nav-icon">🎯</span> Симулятор экзамена</div>
   <div class="nav-item" onclick="showView('habits', this)"><span class="nav-icon">🔥</span> Трекер привычек</div>
   
-  <div class="nav-section">Работа над ошибками</div>
+  <div class="nav-section">База знаний</div>
+  <div class="nav-item" onclick="showView('visual', this)"><span class="nav-icon">🖼️</span> Таблицы и схемы</div>
   <div class="nav-item" onclick="showView('errors', this)"><span class="nav-icon">📉</span> Журнал ошибок</div>
   <div class="nav-item" onclick="showView('notes', this)"><span class="nav-icon">📝</span> Мои заметки</div>
   
@@ -196,10 +211,70 @@
       <h2><span class="icon">🔥</span> Трекер подготовки</h2>
       <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Отмечай каждый день, когда позанимался. Не разрывай цепочку!</p>
       
-      <div class="streak-container">
-        <div class="streak-count" id="streakCount">0</div>
-        <div class="streak-label">дней подряд</div>
-        <div class="checkin-grid" id="checkinGrid"></div>
+      <div class="streak-header">
+        <div class="streak-fire" id="streakFire">🔥</div>
+        <div>
+          <div class="streak-text" id="streakCount">0 дней подряд</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">Твоя текущая серия</div>
+        </div>
+      </div>
+
+      <div class="habit-grid" id="habitGrid"></div>
+    </div>
+  </div>
+
+  <!-- ТАБЛИЦЫ И СХЕМЫ -->
+  <div class="view" id="view-visual">
+    <div class="card">
+      <h2><span class="icon">🖼️</span> Визуальная база</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Самые важные таблицы и схемы для экзамена.</p>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('tab-chem')">🧪 Химия</div>
+        <div class="tab" onclick="switchTab('tab-bio')">🧬 Биология</div>
+      </div>
+
+      <!-- Химия -->
+      <div class="table-content active" id="tab-chem">
+        <h3 style="margin-bottom:12px;color:var(--primary-dark);">Таблица растворимости кислотных остатков</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <tr><th>Кислотный остаток</th><th>Название</th><th>Валентность</th></tr>
+            <tr><td>Cl⁻</td><td>Хлорид</td><td>I</td></tr>
+            <tr><td>NO₃⁻</td><td>Нитрат</td><td>I</td></tr>
+            <tr><td>SO₄²⁻</td><td>Сульфат</td><td>II</td></tr>
+            <tr><td>CO₃²⁻</td><td>Карбонат</td><td>II</td></tr>
+            <tr><td>PO₄³⁻</td><td>Фосфат</td><td>III</td></tr>
+            <tr><td>OH⁻</td><td>Гидроксид</td><td>I</td></tr>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px;margin-bottom:12px;color:var(--primary-dark);">Таблица Менделеева (структура)</h3>
+        <div class="visual-scheme">
+          <div>[ I ] [ II ] [ III ] [ IV ] [ V ] [ VI ] [ VII ] [ VIII ]</div>
+          <div style="margin-top:8px;font-size:0.85rem;color:var(--text-muted);">Группы (вертикально) и Периоды (горизонтально)</div>
+        </div>
+      </div>
+
+      <!-- Биология -->
+      <div class="table-content" id="tab-bio">
+        <h3 style="margin-bottom:12px;color:var(--primary-dark);">Схема фотосинтеза</h3>
+        <div class="visual-scheme" style="text-align:left;line-height:2;">
+          <div>Световая фаза (в тилакоидах):</div>
+          <div>H₂O → O₂ + H⁺ + e⁻ (фотолиз воды)</div>
+          <div>Образуется: АТФ и НАДФ·H</div>
+          <br>
+          <div>Темновая фаза (в строме):</div>
+          <div>CO₂ + АТФ + НАДФ·H → Глюкоза (C₆H₁₂O₆)</div>
+        </div>
+
+        <h3 style="margin-top:24px;margin-bottom:12px;color:var(--primary-dark);">Законы Менделя</h3>
+        <table>
+          <tr><th>Закон</th><th>Суть</th></tr>
+          <tr><td>1-й закон</td><td>Единообразие гибридов первого поколения</td></tr>
+          <tr><td>2-й закон</td><td>Расщепление 3:1 по фенотипу</td></tr>
+          <tr><td>3-й закон</td><td>Независимое наследование (9:3:3:1)</td></tr>
+        </table>
       </div>
     </div>
   </div>
@@ -367,6 +442,7 @@ function showView(name, el) {
     timer: '⏱️ Хронометр', 
     exam: '🎯 Симулятор экзамена',
     habits: '🔥 Трекер привычек',
+    visual: '🖼️ Таблицы и схемы',
     errors: '📉 Журнал ошибок',
     notes: '📝 Мои заметки',
     stats: '📊 Статистика',
@@ -389,6 +465,14 @@ function toggleTheme() {
 if (localStorage.getItem('theme') === 'dark') {
   document.documentElement.setAttribute('data-theme', 'dark');
   $('themeBtn').textContent = '☀️';
+}
+
+// ВИЗУАЛ
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.table-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  $(tabId).classList.add('active');
 }
 
 // КАЛЕНДАРЬ
@@ -579,27 +663,44 @@ function resetExamTimer() {
 
 // ТРЕКЕР ПРИВЫЧЕК
 function renderHabits() {
-  const grid = $('checkinGrid');
+  const grid = $('habitGrid');
   grid.innerHTML = '';
   const today = new Date();
-  let streak = 0;
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
   
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
+  const firstDay = new Date(year, month, 1);
+  const startDayOfWeek = (firstDay.getDay() + 6) % 7;
+  
+  for (let i = 0; i < startDayOfWeek; i++) {
+    const empty = document.createElement('div');
+    empty.style.aspectRatio = '1';
+    grid.appendChild(empty);
+  }
+
+  let streak = 0;
+  const todayStr = today.toISOString().split('T')[0];
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(year, month, d);
+    const dateStr = date.toISOString().split('T')[0];
     const isDone = habits[dateStr];
-    
+    const isToday = dateStr === todayStr;
+
     if (isDone) streak++;
-    else if (i !== 0) streak = 0;
+    else if (date < today) streak = 0;
 
     const div = document.createElement('div');
-    div.className = `checkin-day ${isDone ? 'done' : ''} ${i === 0 ? 'today' : ''}`;
-    div.textContent = d.getDate();
+    div.className = `habit-day ${isDone ? 'done' : ''} ${isToday ? 'today' : ''}`;
+    div.innerHTML = `<div class="date-num">${d}</div>`;
     div.onclick = () => toggleHabit(dateStr);
     grid.appendChild(div);
   }
-  $('streakCount').textContent = streak;
+
+  $('streakCount').textContent = `${streak} дней подряд`;
+  if (streak > 0) $('streakFire').style.opacity = '1';
+  else $('streakFire').style.opacity = '0.3';
 }
 
 function toggleHabit(dateStr) {
@@ -629,7 +730,7 @@ function renderErrors() {
     return;
   }
   list.innerHTML = errorsLog.map((err, i) => `
-    <div class="error-item">
+    <div class="error-item ${err.subj}">
       <div class="subj">${err.subj === 'chem' ? '🧪 Химия' : '🧬 Биология'} · ${err.date}</div>
       <div class="err-text">${err.text}</div>
       <div class="err-fix">${err.fix || 'Решение не указано'}</div>
