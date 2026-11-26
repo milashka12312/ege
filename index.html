@@ -1,9 +1,8 @@
 width = chemTotal ? (chemDone / chemTotal * 100) + '%' : '0%';
-  if ($('statBio')) $('statBio').textContent = ${bioDone} / ${bioTotal};
+  if ($('statBio')) $('statBio').textContent = `${bioDone} / ${bioTotal}`;
   if ($('barBio')) $('barBio').style.width = bioTotal ? (bioDone / bioTotal * 100) + '%' : '0%';
 }
 
-/* ИТОГОВЫЙ ТЕСТ */
 function checkFinalTest() {
   const chemTotal = scheduleData.filter(e => e.subj === 'chem').length;
   const bioTotal = scheduleData.filter(e => e.subj === 'bio').length;
@@ -12,19 +11,18 @@ function checkFinalTest() {
   
   let html = '';
   if (chemDone === chemTotal && chemTotal > 0) {
-    html += <div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Химия: все занятия пройдены! Итоговый тест доступен.</div>;
+    html += `<div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Химия: все занятия пройдены! Итоговый тест доступен.</div>`;
   } else {
-    html += <div style="color:var(--text-muted);margin-bottom:8px;">🧪 Химия: пройдено ${chemDone} из ${chemTotal}</div>;
+    html += `<div style="color:var(--text-muted);margin-bottom:8px;">🧪 Химия: пройдено ${chemDone} из ${chemTotal}</div>`;
   }
   if (bioDone === bioTotal && bioTotal > 0) {
-    html += <div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Биология: все занятия пройдены! Итоговый тест доступен.</div>;
+    html += `<div style="color:var(--success);font-weight:600;margin-bottom:8px;">🎉 Биология: все занятия пройдены! Итоговый тест доступен.</div>`;
   } else {
-    html += <div style="color:var(--text-muted);margin-bottom:8px;">🧬 Биология: пройдено ${bioDone} из ${bioTotal}</div>;
+    html += `<div style="color:var(--text-muted);margin-bottom:8px;">🧬 Биология: пройдено ${bioDone} из ${bioTotal}</div>`;
   }
   $('finalTestArea').innerHTML = html;
 }
 
-/* БАЗА КАРТОЧЕК */
 function renderAllCards() {
   const container = $('cardsContainer');
   if (!container) return;
@@ -46,7 +44,6 @@ function renderAllCards() {
   `).join('');
 }
 
-/* КОНСПЕКТЫ */
 function switchNoteTab(subj, btn) {
   notesData[currentNoteTab] = $('notesArea').value;
   store.set('notesData', notesData);
@@ -69,7 +66,6 @@ $('notesArea').addEventListener('input', () => {
   store.set('notesData', notesData);
 });
 
-/* ТЕМА */
 function applyTheme() {
   const t = localStorage.getItem('theme') || 'light';
   document.documentElement.setAttribute('data-theme', t);
@@ -81,7 +77,6 @@ function toggleTheme() {
   applyTheme();
 }
 
-/* СБРОС */
 function resetAll() {
   if (!confirm('Удалить весь прогресс и конспекты?')) return;
   completedEvents = [];
@@ -94,7 +89,6 @@ function resetAll() {
   alert('Прогресс сброшен!');
 }
 
-/* ИНИЦИАЛИЗАЦИЯ */
 function init() {
   applyTheme();
   renderCalendar();
