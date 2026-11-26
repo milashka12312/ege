@@ -3,129 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ЕГЭ-Хаб — Твой путь к 100 баллам</title>
+<title>🎓 ЕГЭ-Хаб — Центр подготовки</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <style>
   :root {
-    --bg: #f8fafc; 
-    --card: #ffffff; 
-    --text: #0f172a; 
-    --text-muted: #64748b;
-    --primary: #3b82f6; 
-    --primary-hover: #2563eb; 
-    --primary-light: #eff6ff;
-    --success: #10b981; 
-    --danger: #ef4444;
-    --border: #e2e8f0; 
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-    --radius: 12px;
-    --theory: #dcfce7; --practice: #fef08a; --club: #ffedd5; --webinar: #fce7f3;
+    --bg: #faf8ff; --card: #ffffff; --card-hover: #fdfcff;
+    --text: #2d2a3e; --text-muted: #8b87a3; --border: #ece8f7;
+    --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #ede9fe;
+    --success: #34d399; --danger: #fb7185;
+    --theory: #bbf7d0; --practice: #fef08a; --club: #fed7aa; --webinar: #fbcfe8;
+    --shadow: 0 4px 20px rgba(167, 139, 250, 0.12);
   }
   [data-theme="dark"] {
-    --bg: #0f172a; 
-    --card: #1e293b; 
-    --text: #f8fafc; 
-    --text-muted: #94a3b8;
-    --primary: #60a5fa; 
-    --primary-hover: #3b82f6; 
-    --primary-light: #1e3a8a;
-    --success: #34d399; 
-    --danger: #f87171;
-    --border: #334155; 
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-    --theory: #166534; --practice: #854d0e; --club: #9a3412; --webinar: #831843;
+    --bg: #1a1825; --card: #252236; --card-hover: #2d2942;
+    --text: #e8e5f5; --text-muted: #9d99b5; --border: #35304a;
+    --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #2d2642;
+    --theory: #166534; --practice: #713f12; --club: #7c2d12; --webinar: #831843;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
   }
+  * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg); min-height: 100vh; color: var(--text); line-height: 1.5; display: flex; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; transition: background 0.2s, color 0.2s; }
-  body { background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; display: flex; min-height: 100vh; }
-  
-  /* Сайдбар */
-  .sidebar { width: 250px; background: var(--card); border-right: 1px solid var(--border); padding: 24px 16px; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100; }
-  .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); margin-bottom: 32px; text-align: center; }
-  .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; cursor: pointer; font-weight: 500; color: var(--text-muted); margin-bottom: 4px; }
-  .nav-item:hover { background: var(--bg); color: var(--text); }
-  .nav-item.active { background: var(--primary-light); color: var(--primary-hover); font-weight: 600; }
-  
-  /* Основной контент */
-  .main { margin-left: 250px; padding: 32px; width: calc(100% - 250px); max-width: 1200px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
-  .topbar h1 { font-size: 1.5rem; font-weight: 700; }
-  .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
-  .icon-btn:hover { background: var(--bg); }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--card); border-right: 1px solid var(--border); padding: 20px 12px; overflow-y: auto; z-index: 100; }
+  .sidebar::-webkit-scrollbar { width: 6px; } .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .logo { display: flex; align-items: center; gap: 10px; padding: 8px 12px 20px; font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; cursor: pointer; color: var(--text); font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; text-decoration: none; }
+  .nav-item:hover { background: var(--card-hover); }
+  .nav-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+  .nav-item .nav-icon { font-size: 1.15rem; width: 24px; text-align: center; }
+  .nav-section { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); padding: 16px 14px 6px; font-weight: 700; }
 
-  /* Карточки */
+  .main { margin-left: 260px; padding: 24px; max-width: 1200px; width: calc(100% - 260px); }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+  .topbar h1 { font-size: 1.8rem; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+  .icon-btn:hover { background: var(--card-hover); }
+
   .view { display: none; }
-  .view.active { display: block; animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .view.active { display: block; }
+
+  .card { background: var(--card); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 24px; }
+  .card h2 { font-size: 1.2rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .card h2 .icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: var(--primary-light); }
   
-  .card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 24px; }
-  .card h2 { font-size: 1.2rem; margin-bottom: 20px; font-weight: 600; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-  
-  /* Кнопки */
-  .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn { padding: 10px 18px; border: none; border-radius: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn-primary { background: var(--primary); color: white; }
-  .btn-primary:hover { background: var(--primary-hover); }
-  .btn-soft { background: var(--primary-light); color: var(--primary-hover); }
-  .btn-soft:hover { background: var(--border); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+  .btn-soft:hover { opacity: 0.8; }
   .btn-success { background: var(--success); color: white; }
-  .btn-danger { background: var(--danger); color: white; }
 
   /* Календарь */
-  .calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px; }
-  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-  .calendar-header { text-align: center; font-weight: 600; color: var(--text-muted); padding-bottom: 8px; font-size: 0.85rem; }
-  .calendar-cell { background: var(--bg); border-radius: 8px; min-height: 110px; padding: 8px; border: 1px solid transparent; }
-  .calendar-cell:hover { border-color: var(--border); }
-  .calendar-cell.other-month { opacity: 0.4; }
-  .calendar-cell.today { border-color: var(--primary); background: var(--primary-light); }
-  .cal-date { font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; color: var(--text-muted); }
-  .cal-event { padding: 6px; border-radius: 6px; margin-bottom: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 500; color: #000; }
-  .cal-event:hover { opacity: 0.8; }
+  .calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .calendar-header { text-align: center; font-weight: 700; color: var(--text-muted); padding: 10px 0; font-size: 0.85rem; text-transform: uppercase; }
+  .calendar-cell { background: var(--card-hover); border-radius: 12px; min-height: 110px; padding: 8px; display: flex; flex-direction: column; border: 1px solid transparent; }
+  .calendar-cell:hover { border-color: var(--primary); z-index: 10; }
+  .calendar-cell.other-month { opacity: 0.3; }
+  .calendar-cell.today { border: 2px solid var(--primary); }
+  .cal-date { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+  .cal-event { padding: 6px; border-radius: 8px; margin-bottom: 4px; cursor: pointer; font-size: 0.75rem; font-weight: 600; position: relative; }
+  .cal-event:hover { filter: brightness(0.95); }
   .cal-event.completed { opacity: 0.5; text-decoration: line-through; }
-  .cal-event.theory { background: var(--theory); }
-  .cal-event.practice { background: var(--practice); }
-  .cal-event.club { background: var(--club); }
-  .cal-event.webinar { background: var(--webinar); }
-
-  /* Секундомер */
-  .timer-wrap { text-align: center; padding: 40px 0; }
-  .timer-display { font-size: 5rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; margin-bottom: 24px; }
-  .timer-controls { display: flex; gap: 12px; justify-content: center; }
+  .cal-event.theory { background: var(--theory); color: var(--text); }
+  .cal-event.practice { background: var(--practice); color: var(--text); }
+  .cal-event.club { background: var(--club); color: var(--text); }
+  .cal-event.webinar { background: var(--webinar); color: var(--text); }
 
   /* Модальное окно */
   .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
   .modal-backdrop.active { display: flex; }
-  .modal { background: var(--card); border-radius: var(--radius); padding: 32px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
-  .modal h3 { font-size: 1.3rem; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .modal { background: var(--card); border-radius: 20px; padding: 28px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; }
+  .modal h3 { margin-bottom: 16px; font-size: 1.4rem; display: flex; justify-content: space-between; align-items: center; }
   .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
-  
-  /* Тесты */
-  .test-question { font-weight: 600; margin-bottom: 16px; font-size: 1.05rem; }
-  .test-option { padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; background: var(--bg); }
-  .test-option:hover { border-color: var(--primary); }
-  .test-option.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.1); }
-  .test-option.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
-  .test-option.disabled { pointer-events: none; opacity: 0.8; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
 
+  /* Секундомер */
+  .timer-display { font-size: 4rem; font-weight: 800; color: var(--primary-dark); text-align: center; margin: 20px 0; font-variant-numeric: tabular-nums; }
+  
   /* Статистика */
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .exam-inputs { display: flex; gap: 12px; margin-bottom: 16px; }
-  .exam-inputs input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 1rem; outline: none; }
-  .exam-inputs input:focus { border-color: var(--primary); }
-  
-  /* Карточки */
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-  .card-item { background: var(--bg); padding: 16px; border-radius: 10px; border: 1px solid var(--border); }
-  .card-item .subj-tag { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
-  
+  .stat-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .stat-item .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
+  .stat-item .value { font-size: 1.8rem; font-weight: 800; }
+  .input-group { display: flex; gap: 8px; margin-top: 10px; }
+  .input-group input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; outline: none; }
+  .input-group input:focus { border-color: var(--primary); }
+
   @media (max-width: 768px) {
     .sidebar { transform: translateX(-100%); width: 100%; }
     .sidebar.open { transform: translateX(0); }
     .main { margin-left: 0; width: 100%; padding: 16px; }
     .stats-grid { grid-template-columns: 1fr; }
-    .calendar-grid { gap: 2px; }
-    .calendar-cell { min-height: 80px; padding: 4px; }
-    .timer-display { font-size: 3.5rem; }
   }
 </style>
 </head>
@@ -133,15 +103,16 @@
 
 <aside class="sidebar" id="sidebar">
   <div class="logo">🎓 ЕГЭ-Хаб</div>
-  <div class="nav-item active" onclick="showView('calendar', this)">📅 Календарь</div>
-  <div class="nav-item" onclick="showView('timer', this)">⏱️ Секундомер</div>
-  <div class="nav-item" onclick="showView('stats', this)">📈 Статистика</div>
-  <div class="nav-item" onclick="showView('cards', this)">🃏 База знаний</div>
+  <div class="nav-section">Учеба</div>
+  <div class="nav-item active" onclick="showView('calendar', this)"><span class="nav-icon">📅</span> Календарь</div>
+  <div class="nav-item" onclick="showView('timer', this)"><span class="nav-icon">⏱️</span> Секундомер</div>
+  <div class="nav-section">Аналитика</div>
+  <div class="nav-item" onclick="showView('stats', this)"><span class="nav-icon">📊</span> Статистика</div>
 </aside>
 
 <main class="main">
   <div class="topbar">
-    <h1 id="pageTitle">📅 Календарь</h1>
+    <h1 id="pageTitle">📅 Календарь занятий</h1>
     <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
   </div>
 
@@ -160,9 +131,6 @@
           <button class="icon-btn" onclick="changeMonth(1)">→</button>
         </div>
       </div>
-      <div style="margin-bottom:16px;font-size:0.9rem;color:var(--text-muted);">
-        Прогресс: 🧪 <span id="calStatChem">0/0</span> | 🧬 <span id="calStatBio">0/0</span>
-      </div>
       <div class="calendar-grid" id="calendarGrid"></div>
     </div>
   </div>
@@ -170,14 +138,14 @@
   <!-- СЕКУНДОМЕР -->
   <div class="view" id="view-timer">
     <div class="card">
-      <h2>⏱️ Хронометр</h2>
-      <div class="timer-wrap">
-        <div class="timer-display" id="timerDisplay">00:00:00</div>
-        <div class="timer-controls">
-          <button class="btn btn-primary" onclick="toggleTimer()" id="timerBtn">Старт</button>
-          <button class="btn btn-soft" onclick="resetTimer()">Сброс</button>
-        </div>
+      <h2><span class="icon">⏱️</span> Хронометр подготовки</h2>
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div style="display:flex;gap:12px;justify-content:center;">
+        <button class="btn btn-primary" onclick="toggleTimer()" id="timerBtn">Старт</button>
+        <button class="btn btn-soft" onclick="resetTimer()">Сброс</button>
+        <button class="btn btn-success" onclick="saveTimerSession()">Сохранить время</button>
       </div>
+      <p style="text-align:center;color:var(--text-muted);margin-top:20px;font-size:0.9rem;">Нажмите «Сохранить время», чтобы записать час подготовки в свою статистику.</p>
     </div>
   </div>
 
@@ -185,54 +153,36 @@
   <div class="view" id="view-stats">
     <div class="stats-grid">
       <div class="card">
-        <h2>📈 Результаты пробников</h2>
-        <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.9rem;">Внеси свои баллы (0-100), чтобы отслеживать динамику.</p>
-        
-        <div style="margin-bottom:24px;">
-          <strong>🧪 Химия</strong>
-          <div class="exam-inputs" style="margin-top:8px;">
-            <input type="number" id="chemScoreInput" min="0" max="100" placeholder="Балл (0-100)">
-            <button class="btn btn-primary" onclick="addChemScore()">Добавить</button>
+        <h2><span class="icon">📈</span> Прогресс по пробникам</h2>
+        <div class="stat-item">
+          <div class="label">Средний балл (Химия)</div>
+          <div class="value" id="avgChemVal">—</div>
+          <div class="input-group">
+            <input type="number" id="chemInput" placeholder="Балл (0-100)" min="0" max="100">
+            <button class="btn btn-soft" onclick="addChemScore()">Добавить</button>
           </div>
-          <div id="chemHistory" style="font-size:0.9rem;color:var(--text-muted);"></div>
         </div>
-
-        <div>
-          <strong>🧬 Биология</strong>
-          <div class="exam-inputs" style="margin-top:8px;">
-            <input type="number" id="bioScoreInput" min="0" max="100" placeholder="Балл (0-100)">
-            <button class="btn btn-primary" onclick="addBioScore()">Добавить</button>
+        <div class="stat-item">
+          <div class="label">Средний балл (Биология)</div>
+          <div class="value" id="avgBioVal">—</div>
+          <div class="input-group">
+            <input type="number" id="bioInput" placeholder="Балл (0-100)" min="0" max="100">
+            <button class="btn btn-soft" onclick="addBioScore()">Добавить</button>
           </div>
-          <div id="bioHistory" style="font-size:0.9rem;color:var(--text-muted);"></div>
         </div>
       </div>
 
       <div class="card">
-        <h2>📊 Общая статистика</h2>
-        <div style="margin-bottom:20px;">
-          <div style="color:var(--text-muted);font-size:0.9rem;">Пройдено занятий</div>
-          <div style="font-size:2rem;font-weight:700;color:var(--primary);" id="totalDone">0</div>
+        <h2><span class="icon">📊</span> Общая активность</h2>
+        <div class="stat-item">
+          <div class="label">Пройдено занятий</div>
+          <div class="value" id="totalDone">0</div>
         </div>
-        <div style="margin-bottom:20px;">
-          <div style="color:var(--text-muted);font-size:0.9rem;">Открыто карточек</div>
-          <div style="font-size:2rem;font-weight:700;color:var(--primary);" id="totalCards">0</div>
-        </div>
-        <div>
-          <div style="color:var(--text-muted);font-size:0.9rem;">Средний балл (Химия)</div>
-          <div style="font-size:1.5rem;font-weight:600;" id="avgChem">—</div>
-          <div style="color:var(--text-muted);font-size:0.9rem;margin-top:8px;">Средний балл (Биология)</div>
-          <div style="font-size:1.5rem;font-weight:600;" id="avgBio">—</div>
+        <div class="stat-item">
+          <div class="label">Всего времени за учёбой</div>
+          <div class="value" id="totalTime">0ч 0м</div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- БАЗА ЗНАНИЙ -->
-  <div class="view" id="view-cards">
-    <div class="card">
-      <h2>🃏 База знаний</h2>
-      <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.9rem;">Карточки открываются по мере прохождения занятий в календаре.</p>
-      <div id="cardsContainer" class="cards-grid"></div>
     </div>
   </div>
 
@@ -243,7 +193,7 @@
   <div class="modal">
     <h3 id="modalTitle">Занятие <button class="modal-close" onclick="closeModal()">✕</button></h3>
     <div id="modalContent"></div>
-    <div id="modalActions" style="margin-top:24px;"></div>
+    <div class="modal-actions" id="modalActions"></div>
   </div>
 </div>
 
@@ -255,133 +205,66 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { console.error(e); } }
 };
 
-// МАССИВ ЗАНЯТИЙ
+// --- БАЗА ЗАНЯТИЙ (БЕЗ КАРТОЧЕК, ТОЛЬКО ПЛАН) ---
 const scheduleData = [
-  { m: 8, d: 16, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Периодический закон.',
-    cards: [
-      {q: 'Современная формулировка периодического закона?', a: 'Свойства элементов, а также образуемых ими простых и сложных веществ, находятся в периодической зависимости от заряда ядра их атомов.'}, 
-      {q: 'Как изменяются кислотные свойства оксидов по периоду слева направо?', a: 'Усиливаются, так как уменьшается радиус атома и увеличивается электроотрицательность.'},
-      {q: 'Как изменяются восстановительные свойства по группе сверху вниз?', a: 'Усиливаются, так как увеличивается радиус атома и атомы легче отдают электроны.'}
-    ],
-    test: [
-      {q: 'Определите элемент, в атоме которого распределение электронов по слоям соответствует 2, 8, 18, 7.', options: ['Марганец', 'Хлор', 'Бром', 'Йод'], correct: 2}
-    ]
-  },
-  { m: 8, d: 18, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Химическая реакция.',
-    cards: [
-      {q: 'Что такое скорость химической реакции?', a: 'Изменение концентрации реагирующих веществ в единицу времени.'},
-      {q: 'Правило Вант-Гоффа', a: 'При повышении температуры на каждые 10 градусов скорость большинства химических реакций увеличивается в 2-4 раза.'},
-      {q: 'Катализ', a: 'Явление изменения скорости реакции под действием веществ-катализаторов, которые участвуют в реакции, но не расходуются.'}
-    ],
-    test: [
-      {q: 'С наибольшей скоростью при комнатной температуре протекает реакция:', options: ['Zn + HCl (разб.)', 'Zn + HCl (конц.)', 'Zn + H2SO4 (разб.)', 'Zn + H2SO4 (конц.)'], correct: 3}
-    ]
-  },
-  { m: 8, d: 19, subj: 'chem', type: 'theory', time: '16:00', title: 'Теория №11, №12', desc: 'Строение атома. Электронные оболочки. Валентность. Степень окисления.', 
-    cards: [
-      {q: 'Принцип Паули', a: 'В атоме не может быть двух электронов с одинаковым набором всех четырех квантовых чисел.'},
-      {q: 'Правило Хунда', a: 'Электроны заполняют орбитали одной подуровни так, чтобы суммарный спин был максимальным.'}
-    ], 
-    test: [
-      {q: 'Какой элемент имеет электронную конфигурацию внешнего уровня 3s2 3p4?', options: ['Сера', 'Кислород', 'Селен', 'Хлор'], correct: 0}
-    ]
-  },
-  { m: 8, d: 20, subj: 'chem', type: 'club', time: '', title: 'Клуб учителей', desc: 'Задача 26. Молярная концентрация.', cards: [], test: [] },
-  { m: 8, d: 23, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №11', desc: 'Формулы в химии. Расчеты по уравнению реакции.',
-    cards: [
-      {q: 'Закон сохранения массы веществ', a: 'Масса веществ, вступивших в реакцию, равна массе веществ, образовавшихся в результате реакции.'},
-      {q: 'Закон Авогадро', a: 'В равных объемах различных газов при одинаковых условиях содержится одинаковое число молекул.'}
-    ], test: [] 
-  },
-  { m: 8, d: 25, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №12', desc: 'Основы ОВР. Электронный баланс.',
-    cards: [
-      {q: 'Что такое окислитель?', a: 'Вещество, принимающее электроны. В процессе реакции оно восстанавливается.'},
-      {q: 'Что такое восстановитель?', a: 'Вещество, отдающее электроны. В процессе реакции оно окисляется.'}
-    ], test: [] 
-  },
-  { m: 8, d: 26, subj: 'chem', type: 'theory', time: '', title: 'Теория №13, №14', desc: 'Химические свойства кислот, оснований, солей.', cards: [], test: [] },
-  { m: 8, d: 30, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №13', desc: 'Свойства оснований и кислот.', cards: [], test: [] },
+  { m: 8, d: 16, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Периодический закон.' },
+  { m: 8, d: 18, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Химическая реакция. Классификация.' },
+  { m: 8, d: 19, subj: 'chem', type: 'theory', time: '16:00', title: 'Теория №11, №12', desc: 'Строение атома. Валентность.' },
+  { m: 8, d: 20, subj: 'chem', type: 'club', time: '', title: 'Клуб учителей', desc: 'Задача 26.' },
+  { m: 8, d: 23, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №11', desc: 'Расчеты по уравнению реакции.' },
+  { m: 8, d: 25, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №12', desc: 'Основы ОВР.' },
+  { m: 8, d: 26, subj: 'chem', type: 'theory', time: '', title: 'Теория №13, №14', desc: 'Свойства кислот и оснований.' },
+  { m: 8, d: 30, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №13', desc: 'Свойства оснований.' },
+  { m: 9, d: 2, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №14', desc: 'Свойства оснований.' },
+  { m: 9, d: 3, subj: 'chem', type: 'theory', time: '', title: 'Теория №15, №16', desc: 'Свойства кислот.' },
+  { m: 9, d: 4, subj: 'chem', type: 'club', time: '', title: 'Клуб учителей', desc: 'Задача 28.' },
+  { m: 9, d: 7, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №15', desc: 'Кислоты-окислители.' },
+  { m: 9, d: 9, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №16', desc: 'Выход реакции.' },
+  { m: 9, d: 10, subj: 'chem', type: 'theory', time: '', title: 'Теория №17, №18', desc: 'Амфотерность.' },
+  { m: 9, d: 14, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №17', desc: 'Амфотерные оксиды.' },
   
-  { m: 8, d: 15, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Метаболизм №2', 
-    cards: [
-      {q: 'Что такое фотосинтез?', a: 'Процесс синтеза органических веществ из неорганических за счет энергии света.'},
-      {q: 'Где происходит световая фаза фотосинтеза?', a: 'На мембранах тилакоидов хлоропластов.'},
-      {q: 'Что происходит в темновую фазу фотосинтеза?', a: 'Синтез глюкозы за счет энергии АТФ и НАДФ·Н (цикл Кальвина).'}
-    ], 
-    test: [
-      {q: 'Сколько молекул АТФ синтезируется в ходе кислородного этапа энергетического обмена при окислении одной молекулы глюкозы?', options: ['2', '4', '36', '38'], correct: 2}
-    ]
-  },
-  { m: 8, d: 17, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Матричные реакции №1', 
-    cards: [
-      {q: 'Принцип комплементарности', a: 'А-Т, Г-Ц (в ДНК); А-У, Г-Ц (в РНК).'},
-      {q: 'Транскрипция', a: 'Процесс синтеза иРНК на матрице ДНК.'},
-      {q: 'Трансляция', a: 'Процесс синтеза белка на рибосомах, где иРНК является матрицей.'}
-    ], 
-    test: [
-      {q: 'Какой триплет в молекуле иРНК соответствует триплету ТАЦ в молекуле ДНК?', options: ['АУГ', 'ТАЦ', 'ЦАУ', 'УАЦ'], correct: 0}
-    ]
-  },
-  { m: 8, d: 19, subj: 'bio', type: 'theory', time: '', title: 'Теория №11', desc: 'Матричные реакции №2', cards: [], test: [] },
-  { m: 8, d: 19, subj: 'bio', type: 'webinar', time: '16:00', title: 'Экскурсия', desc: 'с Аленой', cards: [], test: [] },
-  { m: 8, d: 22, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №11', desc: 'Биосинтез белка №1', 
-    cards: [
-      {q: 'Генетический код', a: 'Система записи наследственной информации в виде последовательности нуклеотидов.'},
-      {q: 'Свойства генетического кода', a: 'Триплетность, специфичность, избыточность, универсальность, неперекрываемость.'}
-    ], test: [] 
-  },
-  { m: 8, d: 24, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №12', desc: 'Биосинтез белка №2', cards: [], test: [] },
-  { m: 8, d: 26, subj: 'bio', type: 'webinar', time: '14:00', title: 'Разбор пробника', desc: '№2 с Асей', cards: [], test: [] },
-  { m: 8, d: 28, subj: 'bio', type: 'theory', time: '', title: 'Теория №12', desc: 'Деление клетки №1', 
-    cards: [
-      {q: 'Митоз', a: 'Непрямое деление клетки, в результате которого образуются две дочерние клетки с таким же набором хромосом, как у материнской.'},
-      {q: 'Мейоз', a: 'Деление, при котором образуются 4 гаплоидные клетки (гаметы).'}
-    ], test: [] 
-  },
-  { m: 8, d: 29, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №13', desc: 'Биосинтез белка №3', cards: [], test: [] },
-  { m: 9, d: 1, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №14', desc: 'Деление клетки №1', cards: [], test: [] },
-  { m: 9, d: 3, subj: 'bio', type: 'theory', time: '', title: 'Теория №13', desc: 'Деление клетки №2', cards: [], test: [] },
-  { m: 9, d: 5, subj: 'bio', type: 'theory', time: '', title: 'Теория №14', desc: 'Гаметогенез.', 
-    cards: [
-      {q: 'Гаметогенез', a: 'Процесс образования и развития половых клеток (гамет).'},
-      {q: 'Овогенез', a: 'Образование яйцеклеток. В результате образуется 1 яйцеклетка и 3 направительных тельца.'}
-    ], test: [] 
-  },
-  { m: 9, d: 6, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №15', desc: 'Деление клетки №2', cards: [], test: [] },
-  { m: 9, d: 8, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №16', desc: 'Гаметогенез.', cards: [], test: [] },
-  { m: 9, d: 10, subj: 'bio', type: 'theory', time: '', title: 'Теория №15', desc: 'Онтогенез', 
-    cards: [
-      {q: 'Онтогенез', a: 'Индивидуальное развитие организма от зиготы до смерти.'},
-      {q: 'Эмбриональный период', a: 'Дробление, гаструляция, органогенез.'}
-    ], test: [] 
-  },
-  { m: 9, d: 10, subj: 'bio', type: 'webinar', time: '16:00', title: 'Разбор пробника', desc: '№3 с Асей', cards: [], test: [] },
-  { m: 9, d: 12, subj: 'bio', type: 'theory', time: '', title: 'Теория №16', desc: 'Бактерии и вирусы', cards: [], test: [] },
-  { m: 9, d: 13, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №17', desc: 'Онтогенез', cards: [], test: [] },
+  { m: 8, d: 15, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Метаболизм №2' },
+  { m: 8, d: 17, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Матричные реакции №1' },
+  { m: 8, d: 19, subj: 'bio', type: 'theory', time: '', title: 'Теория №11', desc: 'Матричные реакции №2' },
+  { m: 8, d: 19, subj: 'bio', type: 'webinar', time: '16:00', title: 'Экскурсия', desc: 'с Аленой' },
+  { m: 8, d: 22, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №11', desc: 'Биосинтез белка №1' },
+  { m: 8, d: 24, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №12', desc: 'Биосинтез белка №2' },
+  { m: 8, d: 26, subj: 'bio', type: 'webinar', time: '14:00', title: 'Разбор пробника', desc: '№2 с Асей' },
+  { m: 8, d: 28, subj: 'bio', type: 'theory', time: '', title: 'Теория №12', desc: 'Деление клетки №1' },
+  { m: 8, d: 29, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №13', desc: 'Биосинтез белка №3' },
+  { m: 9, d: 1, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №14', desc: 'Деление клетки №1' },
+  { m: 9, d: 3, subj: 'bio', type: 'theory', time: '', title: 'Теория №13', desc: 'Деление клетки №2' },
+  { m: 9, d: 5, subj: 'bio', type: 'theory', time: '', title: 'Теория №14', desc: 'Гаметогенез.' },
+  { m: 9, d: 6, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №15', desc: 'Деление клетки №2' },
+  { m: 9, d: 8, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №16', desc: 'Гаметогенез.' },
+  { m: 9, d: 10, subj: 'bio', type: 'theory', time: '', title: 'Теория №15', desc: 'Онтогенез' },
+  { m: 9, d: 10, subj: 'bio', type: 'webinar', time: '16:00', title: 'Разбор пробника', desc: '№3 с Асей' },
+  { m: 9, d: 12, subj: 'bio', type: 'theory', time: '', title: 'Теория №16', desc: 'Бактерии и вирусы' },
+  { m: 9, d: 13, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №17', desc: 'Онтогенез' },
 ];
 scheduleData.forEach((e, i) => e.id = i);
 
-// СОСТОЯНИЕ
+// --- СОСТОЯНИЕ ---
 let completedEvents = store.get('completedEvents', []);
 let currentDate = new Date(2026, 8, 1);
 let currentFilter = 'all';
 let chemScores = store.get('chemScores', []);
 let bioScores = store.get('bioScores', []);
+let totalStudyTime = store.get('totalStudyTime', 0);
 
-// НАВИГАЦИЯ
+// --- НАВИГАЦИЯ ---
 function showView(name, el) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   $('view-' + name).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
-  const titles = { calendar: '📅 Календарь', timer: '⏱️ Секундомер', stats: '📈 Статистика', cards: '🃏 База знаний' };
+  const titles = { calendar: '📅 Календарь занятий', timer: '⏱️ Хронометр подготовки', stats: '📊 Статистика и аналитика' };
   $('pageTitle').textContent = titles[name];
-  if (name === 'cards') renderAllCards();
   if (name === 'stats') updateStatsView();
   if (window.innerWidth <= 768) $('sidebar').classList.remove('open');
 }
 
-// ТЕМА
+// --- ТЕМА ---
 function toggleTheme() {
   const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
@@ -393,7 +276,7 @@ if (localStorage.getItem('theme') === 'dark') {
   $('themeBtn').textContent = '☀️';
 }
 
-// КАЛЕНДАРЬ
+// --- КАЛЕНДАРЬ ---
 function renderCalendar() {
   const grid = $('calendarGrid');
   const year = currentDate.getFullYear();
@@ -433,7 +316,6 @@ function renderCalendar() {
     </div>`;
   }
   grid.innerHTML = html;
-  updateCalendarStats();
 }
 
 function changeMonth(offset) {
@@ -454,17 +336,7 @@ document.querySelectorAll('#filterBtns .btn').forEach(btn => {
   });
 });
 
-function updateCalendarStats() {
-  const chemTotal = scheduleData.filter(e => e.subj === 'chem').length;
-  const chemDone = completedEvents.filter(id => (scheduleData.find(e => e.id === id) || {}).subj === 'chem').length;
-  const bioTotal = scheduleData.filter(e => e.subj === 'bio').length;
-  const bioDone = completedEvents.filter(id => (scheduleData.find(e => e.id === id) || {}).subj === 'bio').length;
-  
-  $('calStatChem').textContent = `${chemDone}/${chemTotal}`;
-  $('calStatBio').textContent = `${bioDone}/${bioTotal}`;
-}
-
-// МОДАЛКА
+// --- МОДАЛКА ---
 function openEvent(id) {
   const e = scheduleData.find(x => x.id === id);
   if (!e) return;
@@ -472,44 +344,19 @@ function openEvent(id) {
   $('modalTitle').innerHTML = `${e.subj === 'chem' ? '🧪' : '🧬'} ${e.title} <button class="modal-close" onclick="closeModal()">✕</button>`;
 
   let html = `<p style="color:var(--text-muted);margin-bottom:16px;">${e.d}.${e.m+1}.2026 · ${e.time || 'Весь день'}</p>
-    <div style="background:var(--bg);padding:16px;border-radius:8px;margin-bottom:20px;"><strong>Тема:</strong> ${e.desc}</div>`;
+    <div style="background:var(--bg);padding:16px;border-radius:12px;margin-bottom:20px;"><strong>Тема:</strong> ${e.desc}</div>`;
 
   if (isDone) {
     html += `<div style="color:var(--success);font-weight:600;margin-bottom:20px;">✅ Занятие пройдено!</div>`;
-    if (e.cards && e.cards.length > 0) {
-      html += `<h4 style="margin-bottom:12px;">🃏 Карточки:</h4><div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">`;
-      e.cards.forEach(c => html += `<div style="background:var(--primary-light);padding:12px;border-radius:8px;"><strong>${c.q}</strong><br><span style="color:var(--text-muted);font-size:0.9rem;">${c.a}</span></div>`);
-      html += `</div>`;
-    }
-    if (e.test && e.test.length > 0) {
-      html += `<h4 style="margin-bottom:12px;">🧪 Тест (ЕГЭ):</h4>`;
-      e.test.forEach(t => {
-        html += `<div class="test-question">${t.q}</div><div style="margin-top:12px;margin-bottom:20px;" data-correct="${t.correct}">`;
-        t.options.forEach((o, oi) => html += `<div class="test-option" onclick="checkModalAnswer(this, ${oi})">${o}</div>`);
-        html += `</div>`;
-      });
-    }
     $('modalActions').innerHTML = `<button class="btn btn-soft" onclick="unmarkEvent(${id})">↩ Отменить</button>`;
   } else {
-    html += `<div style="text-align:center;padding:20px;"><p style="margin-bottom:16px;color:var(--text-muted);">Отметь занятие, чтобы открыть материалы</p>
+    html += `<div style="text-align:center;padding:20px;"><p style="margin-bottom:16px;color:var(--text-muted);">Отметь занятие как пройденное, чтобы обновить статистику</p>
       <button class="btn btn-success" onclick="markEvent(${id})" style="width:100%;">✅ Я прошел это занятие</button></div>`;
     $('modalActions').innerHTML = '';
   }
 
   $('modalContent').innerHTML = html;
   $('eventModal').classList.add('active');
-}
-
-function checkModalAnswer(el, selectedIdx) {
-  const container = el.parentElement;
-  if (container.querySelector('.disabled')) return;
-  const correctIdx = parseInt(container.dataset.correct, 10);
-  container.querySelectorAll('.test-option').forEach(o => o.classList.add('disabled'));
-  if (selectedIdx === correctIdx) el.classList.add('correct');
-  else {
-    el.classList.add('wrong');
-    container.querySelectorAll('.test-option')[correctIdx].classList.add('correct');
-  }
 }
 
 function markEvent(id) {
@@ -530,29 +377,7 @@ function unmarkEvent(id) {
 
 function closeModal() { $('eventModal').classList.remove('active'); }
 
-// БАЗА ЗНАНИЙ
-function renderAllCards() {
-  const container = $('cardsContainer');
-  const allCards = [];
-  scheduleData.forEach(e => {
-    if (completedEvents.includes(e.id) && e.cards && e.cards.length > 0) {
-      e.cards.forEach(c => allCards.push({ ...c, subj: e.subj, event: e.title }));
-    }
-  });
-  if (allCards.length === 0) {
-    container.innerHTML = '<div style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:20px;">Нет открытых карточек. Пройди занятие в календаре.</div>';
-    return;
-  }
-  container.innerHTML = allCards.map(c => `
-    <div class="card-item">
-      <div class="subj-tag">${c.subj === 'chem' ? '🧪' : '🧬'} ${c.event}</div>
-      <strong style="display:block;margin-bottom:6px;font-size:1rem;">${c.q}</strong>
-      <span style="color:var(--text-muted);font-size:0.9rem;">${c.a}</span>
-    </div>
-  `).join('');
-}
-
-// СЕКУНДОМЕР
+// --- СЕКУНДОМЕР ---
 let timerSeconds = 0;
 let timerInterval = null;
 let isTimerRunning = false;
@@ -585,47 +410,53 @@ function resetTimer() {
   $('timerBtn').className = 'btn btn-primary';
 }
 
-// СТАТИСТИКА
+function saveTimerSession() {
+  if (timerSeconds > 0) {
+    totalStudyTime += timerSeconds;
+    store.set('totalStudyTime', totalStudyTime);
+    alert(`Успешно сохранено: ${Math.floor(timerSeconds/60)} минут!`);
+    resetTimer();
+    if ($('view-stats').classList.contains('active')) updateStatsView();
+  } else {
+    alert('Сначала запустите таймер!');
+  }
+}
+
+// --- СТАТИСТИКА ---
 function addChemScore() {
-  const v = parseInt($('chemScoreInput').value);
+  const v = parseInt($('chemInput').value);
   if (!isNaN(v) && v >= 0 && v <= 100) {
     chemScores.push(v);
     store.set('chemScores', chemScores);
-    $('chemScoreInput').value = '';
+    $('chemInput').value = '';
     updateStatsView();
   }
 }
 
 function addBioScore() {
-  const v = parseInt($('bioScoreInput').value);
+  const v = parseInt($('bioInput').value);
   if (!isNaN(v) && v >= 0 && v <= 100) {
     bioScores.push(v);
     store.set('bioScores', bioScores);
-    $('bioScoreInput').value = '';
+    $('bioInput').value = '';
     updateStatsView();
   }
 }
 
 function updateStatsView() {
-  $('chemHistory').innerHTML = chemScores.length ? chemScores.map(s => `Балл: ${s}`).join(' → ') : 'Нет данных';
-  $('bioHistory').innerHTML = bioScores.length ? bioScores.map(s => `Балл: ${s}`).join(' → ') : 'Нет данных';
-  
-  const totalDone = completedEvents.length;
-  let totalCards = 0;
-  scheduleData.forEach(e => {
-    if (completedEvents.includes(e.id) && e.cards) totalCards += e.cards.length;
-  });
-  
-  $('totalDone').textContent = totalDone;
-  $('totalCards').textContent = totalCards;
-  
   const avgChem = chemScores.length ? Math.round(chemScores.reduce((a,b)=>a+b,0) / chemScores.length) : '—';
   const avgBio = bioScores.length ? Math.round(bioScores.reduce((a,b)=>a+b,0) / bioScores.length) : '—';
   
-  $('avgChem').textContent = avgChem;
-  $('avgBio').textContent = avgBio;
+  $('avgChemVal').textContent = avgChem;
+  $('avgBioVal').textContent = avgBio;
+  $('totalDone').textContent = completedEvents.length;
+  
+  let h = Math.floor(totalStudyTime / 3600);
+  let m = Math.floor((totalStudyTime % 3600) / 60);
+  $('totalTime').textContent = `${h}ч ${m}м`;
 }
 
+// --- ИНИЦИАЛИЗАЦИЯ ---
 document.addEventListener('DOMContentLoaded', () => {
   renderCalendar();
   updateStatsView();
