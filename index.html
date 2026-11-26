@@ -3,22 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎓 ЕГЭ-Хаб — Центр подготовки</title>
+<title>🎓 ЕГЭ-Хаб — Максимум пользы</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <style>
   :root {
     --bg: #faf8ff; --card: #ffffff; --card-hover: #fdfcff;
     --text: #2d2a3e; --text-muted: #8b87a3; --border: #ece8f7;
     --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #ede9fe;
-    --success: #34d399; --danger: #fb7185;
-    --theory: #bbf7d0; --practice: #fef08a; --club: #fed7aa; --webinar: #fbcfe8;
+    --success: #34d399; --danger: #fb7185; --warning: #fbbf24;
     --shadow: 0 4px 20px rgba(167, 139, 250, 0.12);
   }
   [data-theme="dark"] {
     --bg: #1a1825; --card: #252236; --card-hover: #2d2942;
     --text: #e8e5f5; --text-muted: #9d99b5; --border: #35304a;
     --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #2d2642;
-    --theory: #166534; --practice: #713f12; --club: #7c2d12; --webinar: #831843;
     --shadow: 0 4px 20px rgba(0,0,0,0.3);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
@@ -27,7 +25,7 @@
   .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--card); border-right: 1px solid var(--border); padding: 20px 12px; overflow-y: auto; z-index: 100; }
   .sidebar::-webkit-scrollbar { width: 6px; } .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
   .logo { display: flex; align-items: center; gap: 10px; padding: 8px 12px 20px; font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); }
-  .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; cursor: pointer; color: var(--text); font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; text-decoration: none; }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; cursor: pointer; color: var(--text); font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
   .nav-item:hover { background: var(--card-hover); }
   .nav-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
   .nav-item .nav-icon { font-size: 1.15rem; width: 24px; text-align: center; }
@@ -36,7 +34,6 @@
   .main { margin-left: 260px; padding: 24px; max-width: 1200px; width: calc(100% - 260px); }
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
   .topbar h1 { font-size: 1.8rem; }
-  .topbar-actions { display: flex; gap: 8px; align-items: center; }
   .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
   .icon-btn:hover { background: var(--card-hover); }
 
@@ -45,7 +42,6 @@
 
   .card { background: var(--card); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 24px; }
   .card h2 { font-size: 1.2rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-  .card h2 .icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: var(--primary-light); }
   
   .btn { padding: 10px 18px; border: none; border-radius: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn-primary { background: var(--primary); color: white; }
@@ -63,15 +59,15 @@
   .calendar-cell.other-month { opacity: 0.3; }
   .calendar-cell.today { border: 2px solid var(--primary); }
   .cal-date { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
-  .cal-event { padding: 6px; border-radius: 8px; margin-bottom: 4px; cursor: pointer; font-size: 0.75rem; font-weight: 600; position: relative; }
+  .cal-event { padding: 6px; border-radius: 8px; margin-bottom: 4px; cursor: pointer; font-size: 0.75rem; font-weight: 600; color: var(--text); }
   .cal-event:hover { filter: brightness(0.95); }
   .cal-event.completed { opacity: 0.5; text-decoration: line-through; }
-  .cal-event.theory { background: var(--theory); color: var(--text); }
-  .cal-event.practice { background: var(--practice); color: var(--text); }
-  .cal-event.club { background: var(--club); color: var(--text); }
-  .cal-event.webinar { background: var(--webinar); color: var(--text); }
+  .cal-event.theory { background: #bbf7d0; color: #000; }
+  .cal-event.practice { background: #fef08a; color: #000; }
+  .cal-event.club { background: #fed7aa; color: #000; }
+  .cal-event.webinar { background: #fbcfe8; color: #000; }
 
-  /* Модальное окно */
+  /* Модалка */
   .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
   .modal-backdrop.active { display: flex; }
   .modal { background: var(--card); border-radius: 20px; padding: 28px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; }
@@ -81,7 +77,7 @@
 
   /* Секундомер */
   .timer-display { font-size: 4rem; font-weight: 800; color: var(--primary-dark); text-align: center; margin: 20px 0; font-variant-numeric: tabular-nums; }
-  
+
   /* Статистика */
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .stat-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
@@ -90,6 +86,23 @@
   .input-group { display: flex; gap: 8px; margin-top: 10px; }
   .input-group input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; outline: none; }
   .input-group input:focus { border-color: var(--primary); }
+
+  /* Библиотека */
+  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .lib-card { background: var(--card-hover); padding: 20px; border-radius: 12px; border: 1px solid var(--border); border-left: 4px solid var(--primary); }
+  .lib-card h4 { margin-bottom: 8px; font-size: 1.05rem; }
+  .lib-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* Тренажер */
+  .quiz-card { background: var(--card-hover); padding: 40px 20px; border-radius: 20px; text-align: center; border: 2px solid var(--border); cursor: pointer; position: relative; min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .quiz-card .q-text { font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; }
+  .quiz-card .a-text { font-size: 1.1rem; color: var(--success); font-weight: 700; display: none; margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border); }
+  .quiz-card.revealed .a-text { display: block; }
+  .quiz-card .hint { font-size: 0.85rem; color: var(--text-muted); position: absolute; bottom: 15px; }
+
+  /* Заметки */
+  textarea { width: 100%; min-height: 300px; padding: 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.05rem; font-family: inherit; resize: vertical; outline: none; }
+  textarea:focus { border-color: var(--primary); }
 
   @media (max-width: 768px) {
     .sidebar { transform: translateX(-100%); width: 100%; }
@@ -103,11 +116,16 @@
 
 <aside class="sidebar" id="sidebar">
   <div class="logo">🎓 ЕГЭ-Хаб</div>
-  <div class="nav-section">Учеба</div>
+  <div class="nav-section">Планирование</div>
   <div class="nav-item active" onclick="showView('calendar', this)"><span class="nav-icon">📅</span> Календарь</div>
   <div class="nav-item" onclick="showView('timer', this)"><span class="nav-icon">⏱️</span> Секундомер</div>
+  <div class="nav-section">Прокачка</div>
+  <div class="nav-item" onclick="showView('library', this)"><span class="nav-icon">📚</span> Шпаргалки</div>
+  <div class="nav-item" onclick="showView('trainer', this)"><span class="nav-icon">🧠</span> Тренажер</div>
+  <div class="nav-item" onclick="showView('notes', this)"><span class="nav-icon">📝</span> Мои заметки</div>
   <div class="nav-section">Аналитика</div>
   <div class="nav-item" onclick="showView('stats', this)"><span class="nav-icon">📊</span> Статистика</div>
+  <div class="nav-item" onclick="showView('goals', this)"><span class="nav-icon">🎯</span> Мои цели</div>
 </aside>
 
 <main class="main">
@@ -149,11 +167,82 @@
     </div>
   </div>
 
+  <!-- ШПАРГАЛКИ -->
+  <div class="view" id="view-library">
+    <div class="card">
+      <h2><span class="icon">📚</span> Экспресс-шпаргалки</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Только самое важное и сложное. Идеально для быстрого повторения.</p>
+      
+      <h3 style="margin-bottom:12px;font-size:1.1rem;color:var(--primary-dark);">🧪 Химия</h3>
+      <div class="lib-grid" style="margin-bottom:32px;">
+        <div class="lib-card">
+          <h4>Задача 34 (Массовая доля)</h4>
+          <p>w = (m_вещества / m_раствора) * 100%<br>m_раствора = m_вещества + m_растворителя (воды)</p>
+        </div>
+        <div class="lib-card">
+          <h4>Задача 28 (Выход продукта)</h4>
+          <p>η (выход) = (m_практическая / m_теоретическая) * 100%<br>В задаче всегда нужно найти теоретическую массу по уравнению.</p>
+        </div>
+        <div class="lib-card">
+          <h4>Гидролиз солей</h4>
+          <p>Сильное основание + сильная кислота = нейтральная среда.<br>Слабое основание + сильная кислота = кислая среда.<br>Сильное основание + слабая кислота = щелочная среда.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:12px;font-size:1.1rem;color:var(--primary-dark);">🧬 Биология</h3>
+      <div class="lib-grid">
+        <div class="lib-card">
+          <h4>Законы Менделя</h4>
+          <p>1-й: Единообразие гибридов 1 поколения.<br>2-й: Расщепление 3:1 по фенотипу.<br>3-й: Независимое наследование (9:3:3:1).</p>
+        </div>
+        <div class="lib-card">
+          <h4>Энергетический обмен</h4>
+          <p>1. Подготовительный (в лизосомах, без АТФ)<br>2. Гликолиз (бескислородный, 2 АТФ)<br>3. Кислородный этап (в митохондриях, 36 АТФ)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ТРЕНАЖЕР -->
+  <div class="view" id="view-trainer">
+    <div class="card">
+      <h2><span class="icon">🧠</span> Интерактивный тренажер</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Нажми на карточку, чтобы увидеть ответ. Проверь себя!</p>
+      
+      <div class="quiz-card" onclick="this.classList.toggle('revealed')" style="margin-bottom:16px;">
+        <div class="q-text">Что такое изотопы?</div>
+        <div class="a-text">Атомы одного химического элемента, имеющие одинаковый заряд ядра, но разное массовое число (разное количество нейтронов).</div>
+        <div class="hint">Нажми, чтобы перевернуть</div>
+      </div>
+
+      <div class="quiz-card" onclick="this.classList.toggle('revealed')" style="margin-bottom:16px;">
+        <div class="q-text">В чем отличие митоза от мейоза?</div>
+        <div class="a-text">Митоз — образование 2 клеток с диплоидным набором (для роста). Мейоз — образование 4 гаплоидных клеток (для размножения).</div>
+        <div class="hint">Нажми, чтобы перевернуть</div>
+      </div>
+
+      <div class="quiz-card" onclick="this.classList.toggle('revealed')">
+        <div class="q-text">Какое правило используют для расстановки коэффициентов в ОВР?</div>
+        <div class="a-text">Метод электронного баланса. Число отданных электронов должно быть равно числу принятых.</div>
+        <div class="hint">Нажми, чтобы перевернуть</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАМЕТКИ -->
+  <div class="view" id="view-notes">
+    <div class="card">
+      <h2><span class="icon">📝</span> Личный дневник</h2>
+      <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.95rem;">Записывай сюда свои ошибки, инсайты или планы на завтра. Текст сохраняется автоматически.</p>
+      <textarea id="notesArea" placeholder="Сегодня я понял, что..."></textarea>
+    </div>
+  </div>
+
   <!-- СТАТИСТИКА -->
   <div class="view" id="view-stats">
     <div class="stats-grid">
       <div class="card">
-        <h2><span class="icon">📈</span> Прогресс по пробникам</h2>
+        <h2><span class="icon">📈</span> Пробники</h2>
         <div class="stat-item">
           <div class="label">Средний балл (Химия)</div>
           <div class="value" id="avgChemVal">—</div>
@@ -173,7 +262,7 @@
       </div>
 
       <div class="card">
-        <h2><span class="icon">📊</span> Общая активность</h2>
+        <h2><span class="icon">📊</span> Активность</h2>
         <div class="stat-item">
           <div class="label">Пройдено занятий</div>
           <div class="value" id="totalDone">0</div>
@@ -183,6 +272,27 @@
           <div class="value" id="totalTime">0ч 0м</div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ЦЕЛИ -->
+  <div class="view" id="view-goals">
+    <div class="card">
+      <h2><span class="icon">🎯</span> Мои цели на ЕГЭ</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Установи желаемый балл, и система будет показывать, насколько ты близок к нему.</p>
+      
+      <div class="input-group" style="margin-bottom:16px;max-width:400px;">
+        <span style="display:flex;align-items:center;font-weight:600;width:80px;">🧪 Химия:</span>
+        <input type="number" id="goalChem" placeholder="Цель (например 90)" min="0" max="100" style="max-width:150px;">
+      </div>
+      <div class="input-group" style="margin-bottom:24px;max-width:400px;">
+        <span style="display:flex;align-items:center;font-weight:600;width:80px;">🧬 Биология:</span>
+        <input type="number" id="goalBio" placeholder="Цель (например 85)" min="0" max="100" style="max-width:150px;">
+      </div>
+      
+      <button class="btn btn-primary" onclick="saveGoals()">Сохранить цели</button>
+      
+      <div id="goalStatus" style="margin-top:24px;font-size:1.1rem;font-weight:600;"></div>
     </div>
   </div>
 
@@ -205,7 +315,6 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { console.error(e); } }
 };
 
-// --- БАЗА ЗАНЯТИЙ (БЕЗ КАРТОЧЕК, ТОЛЬКО ПЛАН) ---
 const scheduleData = [
   { m: 8, d: 16, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Периодический закон.' },
   { m: 8, d: 18, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Химическая реакция. Классификация.' },
@@ -222,7 +331,6 @@ const scheduleData = [
   { m: 9, d: 9, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №16', desc: 'Выход реакции.' },
   { m: 9, d: 10, subj: 'chem', type: 'theory', time: '', title: 'Теория №17, №18', desc: 'Амфотерность.' },
   { m: 9, d: 14, subj: 'chem', type: 'practice', time: '16:00', title: 'Практика №17', desc: 'Амфотерные оксиды.' },
-  
   { m: 8, d: 15, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №9', desc: 'Метаболизм №2' },
   { m: 8, d: 17, subj: 'bio', type: 'practice', time: '16:00', title: 'Практика №10', desc: 'Матричные реакции №1' },
   { m: 8, d: 19, subj: 'bio', type: 'theory', time: '', title: 'Теория №11', desc: 'Матричные реакции №2' },
@@ -244,27 +352,34 @@ const scheduleData = [
 ];
 scheduleData.forEach((e, i) => e.id = i);
 
-// --- СОСТОЯНИЕ ---
 let completedEvents = store.get('completedEvents', []);
 let currentDate = new Date(2026, 8, 1);
 let currentFilter = 'all';
 let chemScores = store.get('chemScores', []);
 let bioScores = store.get('bioScores', []);
 let totalStudyTime = store.get('totalStudyTime', 0);
+let goals = store.get('goals', { chem: 0, bio: 0 });
 
-// --- НАВИГАЦИЯ ---
 function showView(name, el) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   $('view-' + name).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
-  const titles = { calendar: '📅 Календарь занятий', timer: '⏱️ Хронометр подготовки', stats: '📊 Статистика и аналитика' };
+  const titles = { 
+    calendar: '📅 Календарь занятий', 
+    timer: '⏱️ Хронометр подготовки', 
+    library: '📚 Экспресс-шпаргалки', 
+    trainer: '🧠 Тренажер', 
+    notes: '📝 Мои заметки',
+    stats: '📊 Статистика',
+    goals: '🎯 Мои цели'
+  };
   $('pageTitle').textContent = titles[name];
   if (name === 'stats') updateStatsView();
+  if (name === 'goals') updateGoalsView();
   if (window.innerWidth <= 768) $('sidebar').classList.remove('open');
 }
 
-// --- ТЕМА ---
 function toggleTheme() {
   const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
@@ -276,7 +391,7 @@ if (localStorage.getItem('theme') === 'dark') {
   $('themeBtn').textContent = '☀️';
 }
 
-// --- КАЛЕНДАРЬ ---
+// КАЛЕНДАРЬ
 function renderCalendar() {
   const grid = $('calendarGrid');
   const year = currentDate.getFullYear();
@@ -336,7 +451,6 @@ document.querySelectorAll('#filterBtns .btn').forEach(btn => {
   });
 });
 
-// --- МОДАЛКА ---
 function openEvent(id) {
   const e = scheduleData.find(x => x.id === id);
   if (!e) return;
@@ -350,11 +464,10 @@ function openEvent(id) {
     html += `<div style="color:var(--success);font-weight:600;margin-bottom:20px;">✅ Занятие пройдено!</div>`;
     $('modalActions').innerHTML = `<button class="btn btn-soft" onclick="unmarkEvent(${id})">↩ Отменить</button>`;
   } else {
-    html += `<div style="text-align:center;padding:20px;"><p style="margin-bottom:16px;color:var(--text-muted);">Отметь занятие как пройденное, чтобы обновить статистику</p>
+    html += `<div style="text-align:center;padding:20px;"><p style="margin-bottom:16px;color:var(--text-muted);">Отметь занятие как пройденное</p>
       <button class="btn btn-success" onclick="markEvent(${id})" style="width:100%;">✅ Я прошел это занятие</button></div>`;
     $('modalActions').innerHTML = '';
   }
-
   $('modalContent').innerHTML = html;
   $('eventModal').classList.add('active');
 }
@@ -367,17 +480,15 @@ function markEvent(id) {
   openEvent(id);
   renderCalendar();
 }
-
 function unmarkEvent(id) {
   completedEvents = completedEvents.filter(x => x !== id);
   store.set('completedEvents', completedEvents);
   openEvent(id);
   renderCalendar();
 }
-
 function closeModal() { $('eventModal').classList.remove('active'); }
 
-// --- СЕКУНДОМЕР ---
+// СЕКУНДОМЕР
 let timerSeconds = 0;
 let timerInterval = null;
 let isTimerRunning = false;
@@ -422,7 +533,7 @@ function saveTimerSession() {
   }
 }
 
-// --- СТАТИСТИКА ---
+// СТАТИСТИКА
 function addChemScore() {
   const v = parseInt($('chemInput').value);
   if (!isNaN(v) && v >= 0 && v <= 100) {
@@ -456,10 +567,54 @@ function updateStatsView() {
   $('totalTime').textContent = `${h}ч ${m}м`;
 }
 
-// --- ИНИЦИАЛИЗАЦИЯ ---
+// ЗАМЕТКИ
+const notesArea = $('notesArea');
+notesArea.value = store.get('notesData', '');
+notesArea.addEventListener('input', () => {
+  store.set('notesData', notesArea.value);
+});
+
+// ЦЕЛИ
+function saveGoals() {
+  const c = parseInt($('goalChem').value) || 0;
+  const b = parseInt($('goalBio').value) || 0;
+  goals = { chem: c, bio: b };
+  store.set('goals', goals);
+  updateGoalsView();
+}
+
+function updateGoalsView() {
+  if (goals.chem > 0) $('goalChem').value = goals.chem;
+  if (goals.bio > 0) $('goalBio').value = goals.bio;
+  
+  let status = '';
+  if (goals.chem > 0 || goals.bio > 0) {
+    status += '<div style="margin-top:20px;padding:16px;background:var(--primary-light);border-radius:12px;">';
+    status += '<h4 style="margin-bottom:8px;color:var(--primary-dark);">Твой статус:</h4>';
+    
+    if (goals.chem > 0) {
+      const avg = chemScores.length ? Math.round(chemScores.reduce((a,b)=>a+b,0) / chemScores.length) : 0;
+      const diff = goals.chem - avg;
+      if (diff <= 0) status += `<p>🧪 Химия: <strong style="color:var(--success);">Цель достигнута! (Средний: ${avg})</strong></p>`;
+      else status += `<p>🧪 Химия: Отставание на <strong style="color:var(--warning);">${diff} баллов</strong> (Цель: ${goals.chem}, Средний: ${avg})</p>`;
+    }
+    
+    if (goals.bio > 0) {
+      const avg = bioScores.length ? Math.round(bioScores.reduce((a,b)=>a+b,0) / bioScores.length) : 0;
+      const diff = goals.bio - avg;
+      if (diff <= 0) status += `<p>🧬 Биология: <strong style="color:var(--success);">Цель достигнута! (Средний: ${avg})</strong></p>`;
+      else status += `<p>🧬 Биология: Отставание на <strong style="color:var(--warning);">${diff} баллов</strong> (Цель: ${goals.bio}, Средний: ${avg})</p>`;
+    }
+    status += '</div>';
+  }
+  $('goalStatus').innerHTML = status;
+}
+
+// ИНИЦИАЛИЗАЦИЯ
 document.addEventListener('DOMContentLoaded', () => {
   renderCalendar();
   updateStatsView();
+  updateGoalsView();
 });
 </script>
 </body>
