@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎓 ЕГЭ-Хаб</title>
+<title>🎓 ЕГЭ-Хаб — Pro Max</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <style>
   :root {
@@ -12,16 +12,12 @@
     --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #ede9fe;
     --success: #34d399; --danger: #fb7185; --warning: #fbbf24;
     --shadow: 0 4px 20px rgba(167, 139, 250, 0.12);
-    
-    /* Цвета для Heatmap */
-    --heat-0: #ebedf0; --heat-1: #c6e48b; --heat-2: #7bc96f; --heat-3: #239a3b; --heat-4: #196127;
   }
   [data-theme="dark"] {
     --bg: #1a1825; --card: #252236; --card-hover: #2d2942;
     --text: #e8e5f5; --text-muted: #9d99b5; --border: #35304a;
     --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-light: #2d2642;
     --shadow: 0 4px 20px rgba(0,0,0,0.3);
-    --heat-0: #2d2942; --heat-1: #0e4429; --heat-2: #006d32; --heat-3: #26a641; --heat-4: #39d353;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
   body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg); min-height: 100vh; color: var(--text); line-height: 1.5; display: flex; }
@@ -88,15 +84,20 @@
   .exam-timer { font-size: 5rem; font-weight: 800; color: var(--text); text-align: center; font-variant-numeric: tabular-nums; margin: 20px 0; }
   .exam-timer.warning { color: var(--warning); }
 
-  /* СТАТИСТИКА И КАЛЬКУЛЯТОР */
+  /* КАЛЬКУЛЯТОР */
+  .task-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .task-input { background: var(--card-hover); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+  .task-input label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+  .task-input input { width: 100%; padding: 6px; border: none; background: transparent; text-align: center; font-weight: 600; font-size: 1rem; outline: none; color: var(--text); }
+  .result-box { background: var(--primary-light); padding: 20px; border-radius: 12px; text-align: center; margin-top: 20px; }
+  .result-box .label { color: var(--primary-dark); font-weight: 600; margin-bottom: 8px; }
+  .result-box .value { font-size: 3rem; font-weight: 800; color: var(--primary-dark); }
+
+  /* СТАТИСТИКА */
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .stat-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
   .stat-item .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
   .stat-item .value { font-size: 1.8rem; font-weight: 800; }
-  .input-group { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
-  .input-group input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; outline: none; max-width: 100px; }
-  .input-group input:focus { border-color: var(--primary); }
-  .calc-result { font-size: 1.2rem; font-weight: 700; color: var(--success); margin-top: 8px; }
 
   /* ЖУРНАЛ ОШИБОК */
   .error-item { background: var(--card-hover); padding: 16px; border-radius: 12px; border-left: 4px solid var(--danger); margin-bottom: 12px; }
@@ -105,20 +106,14 @@
   .error-item .err-text { font-weight: 600; margin-bottom: 8px; }
   .error-item .err-fix { font-size: 0.9rem; color: var(--text-muted); background: var(--bg); padding: 10px; border-radius: 8px; }
 
-  /* ТРЕКЕР ПРИВЫЧЕК (HEATMAP) */
-  .heatmap-container { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
-  .heatmap-y-axis { display: flex; flex-direction: column; gap: 4px; padding-top: 20px; font-size: 0.75rem; color: var(--text-muted); }
-  .heatmap-y-axis span { height: 14px; line-height: 14px; }
-  .heatmap-grid-wrapper { display: flex; flex-direction: column; }
-  .heatmap-months { display: flex; gap: 4px; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; padding-left: 2px; }
-  .heatmap-month-label { width: 68px; } /* ~14 дней * 18px */
-  .heatmap-grid { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; gap: 4px; }
-  .heat-cell { width: 14px; height: 14px; border-radius: 3px; background: var(--heat-0); cursor: pointer; }
-  .heat-cell[data-level="1"] { background: var(--heat-1); }
-  .heat-cell[data-level="2"] { background: var(--heat-2); }
-  .heat-cell[data-level="3"] { background: var(--heat-3); }
-  .heat-cell[data-level="4"] { background: var(--heat-4); }
-  .heatmap-legend { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--text-muted); margin-top: 12px; justify-content: flex-end; }
+  /* СТРИК (НОВЫЙ) */
+  .streak-container { text-align: center; padding: 20px 0; }
+  .streak-days { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; }
+  .streak-day { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-muted); }
+  .streak-day.done { background: var(--success); border-color: var(--success); color: white; }
+  .streak-day.today { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+  .streak-big { font-size: 4rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
+  .streak-label { font-size: 1.1rem; color: var(--text-muted); }
 
   /* ЗАМЕТКИ */
   textarea { width: 100%; min-height: 300px; padding: 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.05rem; font-family: inherit; resize: vertical; outline: none; }
@@ -140,14 +135,15 @@
   <div class="nav-item active" onclick="showView('calendar', this)"><span class="nav-icon">📅</span> Календарь</div>
   <div class="nav-item" onclick="showView('timer', this)"><span class="nav-icon">⏱️</span> Секундомер</div>
   <div class="nav-item" onclick="showView('exam', this)"><span class="nav-icon">🎯</span> Симулятор экзамена</div>
-  <div class="nav-item" onclick="showView('habits', this)"><span class="nav-icon">🔥</span> Трекер активности</div>
+  <div class="nav-item" onclick="showView('streak', this)"><span class="nav-icon">🔥</span> Стрик</div>
+  
+  <div class="nav-section">Аналитика</div>
+  <div class="nav-item" onclick="showView('calculator', this)"><span class="nav-icon">🧮</span> Калькулятор баллов</div>
+  <div class="nav-item" onclick="showView('stats', this)"><span class="nav-icon">📊</span> Статистика</div>
   
   <div class="nav-section">Работа над ошибками</div>
   <div class="nav-item" onclick="showView('errors', this)"><span class="nav-icon">📉</span> Журнал ошибок</div>
   <div class="nav-item" onclick="showView('notes', this)"><span class="nav-icon">📝</span> Мои заметки</div>
-  
-  <div class="nav-section">Аналитика</div>
-  <div class="nav-item" onclick="showView('stats', this)"><span class="nav-icon">📊</span> Статистика</div>
 </aside>
 
 <main class="main">
@@ -202,23 +198,57 @@
     </div>
   </div>
 
-  <!-- ТРЕКЕР ПРИВЫЧЕК (HEATMAP) -->
-  <div class="view" id="view-habits">
+  <!-- СТРИК -->
+  <div class="view" id="view-streak">
     <div class="card">
-      <h2><span class="icon">🔥</span> Карта активности</h2>
-      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Каждый квадратик — это день. Чем больше ты занимался, тем темнее квадратик.</p>
+      <h2><span class="icon">🔥</span> Стрик подготовки</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Отмечай дни, когда занимался, чтобы не разрывать серию.</p>
       
-      <div class="heatmap-container">
-        <div class="heatmap-y-axis">
-          <span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span><span></span><span>Вс</span>
-        </div>
-        <div class="heatmap-grid-wrapper">
-          <div class="heatmap-months" id="heatmapMonths"></div>
-          <div class="heatmap-grid" id="heatmapGrid"></div>
+      <div class="streak-container">
+        <div class="streak-days" id="streakDays"></div>
+        <div class="streak-big" id="streakBig">0</div>
+        <div class="streak-label">дней подряд</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- КАЛЬКУЛЯТОР -->
+  <div class="view" id="view-calculator">
+    <div class="card">
+      <h2><span class="icon">🧮</span> Калькулятор баллов ЕГЭ</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.95rem;">Введи свои первичные баллы за каждое задание, и система посчитает тестовый балл.</p>
+      
+      <div style="margin-bottom:24px;">
+        <select id="calcSubj" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-bottom:16px;width:100%;font-size:1rem;font-weight:600;" onchange="renderTaskInputs()">
+          <option value="chem">🧪 Химия</option>
+          <option value="bio">🧬 Биология</option>
+        </select>
+        
+        <div class="task-inputs" id="taskInputs"></div>
+        
+        <button class="btn btn-primary" style="width:100%;" onclick="calculateScore()">Посчитать итог</button>
+        
+        <div class="result-box" id="calcResultBox" style="display:none;">
+          <div class="label">Твой тестовый балл:</div>
+          <div class="value" id="calcResultValue">0</div>
         </div>
       </div>
-      <div class="heatmap-legend">
-        Меньше <div class="heat-cell" data-level="0"></div><div class="heat-cell" data-level="1"></div><div class="heat-cell" data-level="2"></div><div class="heat-cell" data-level="3"></div><div class="heat-cell" data-level="4"></div> Больше
+    </div>
+  </div>
+
+  <!-- СТАТИСТИКА -->
+  <div class="view" id="view-stats">
+    <div class="stats-grid">
+      <div class="card">
+        <h2><span class="icon">📊</span> Активность</h2>
+        <div class="stat-item">
+          <div class="label">Пройдено занятий</div>
+          <div class="value" id="totalDone">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="label">Всего времени за учёбой</div>
+          <div class="value" id="totalTime">0ч 0м</div>
+        </div>
       </div>
     </div>
   </div>
@@ -249,46 +279,6 @@
       <h2><span class="icon">📝</span> Личный дневник</h2>
       <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.95rem;">Записывай сюда свои мысли, планы, инсайты. Сохраняется автоматически.</p>
       <textarea id="notesArea" placeholder="Сегодня я понял, что..."></textarea>
-    </div>
-  </div>
-
-  <!-- СТАТИСТИКА И КАЛЬКУЛЯТОР -->
-  <div class="view" id="view-stats">
-    <div class="stats-grid">
-      <div class="card">
-        <h2><span class="icon">🧮</span> Калькулятор баллов</h2>
-        <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.9rem;">Введи первичный балл (то, что набрал за задания), и я переведу его в тестовый (вторичный) по шкале ЕГЭ.</p>
-        
-        <div class="stat-item">
-          <div class="label">🧪 Химия (макс. 56 первичных)</div>
-          <div class="input-group">
-            <input type="number" id="chemPrimary" placeholder="Первичный балл" min="0" max="56" oninput="calcChem()">
-            <span style="color:var(--text-muted);">→</span>
-            <div id="chemSecondary" class="calc-result">—</div>
-          </div>
-        </div>
-
-        <div class="stat-item">
-          <div class="label">🧬 Биология (макс. 58 первичных)</div>
-          <div class="input-group">
-            <input type="number" id="bioPrimary" placeholder="Первичный балл" min="0" max="58" oninput="calcBio()">
-            <span style="color:var(--text-muted);">→</span>
-            <div id="bioSecondary" class="calc-result">—</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2><span class="icon">📊</span> Активность</h2>
-        <div class="stat-item">
-          <div class="label">Пройдено занятий</div>
-          <div class="value" id="totalDone">0</div>
-        </div>
-        <div class="stat-item">
-          <div class="label">Всего времени за учёбой</div>
-          <div class="value" id="totalTime">0ч 0м</div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -353,7 +343,7 @@ let currentDate = new Date(2026, 8, 1);
 let currentFilter = 'all';
 let totalStudyTime = store.get('totalStudyTime', 0);
 let errorsLog = store.get('errorsLog', []);
-let habits = store.get('habits', {});
+let streakDays = store.get('streakDays', {});
 
 function showView(name, el) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -364,15 +354,17 @@ function showView(name, el) {
     calendar: '📅 Календарь занятий', 
     timer: '⏱️ Хронометр', 
     exam: '🎯 Симулятор экзамена',
-    habits: '🔥 Карта активности',
+    streak: '🔥 Стрик',
+    calculator: '🧮 Калькулятор баллов',
+    stats: '📊 Статистика',
     errors: '📉 Журнал ошибок',
-    notes: '📝 Мои заметки',
-    stats: '📊 Статистика'
+    notes: '📝 Мои заметки'
   };
   $('pageTitle').textContent = titles[name];
   if (name === 'stats') updateStatsView();
   if (name === 'errors') renderErrors();
-  if (name === 'habits') renderHeatmap();
+  if (name === 'streak') renderStreak();
+  if (name === 'calculator') renderTaskInputs();
   if (window.innerWidth <= 768) $('sidebar').classList.remove('open');
 }
 
@@ -522,18 +514,78 @@ function saveTimerSession() {
     totalStudyTime += timerSeconds;
     store.set('totalStudyTime', totalStudyTime);
     
-    // Записываем активность для Heatmap
     const todayStr = new Date().toISOString().split('T')[0];
-    let todayMinutes = Math.floor(timerSeconds / 60);
-    habits[todayStr] = (habits[todayStr] || 0) + todayMinutes;
-    store.set('habits', habits);
+    streakDays[todayStr] = true;
+    store.set('streakDays', streakDays);
 
-    alert(`Успешно сохранено: ${todayMinutes} минут!`);
+    alert(`Успешно сохранено: ${Math.floor(timerSeconds/60)} минут!`);
     resetTimer();
     if ($('view-stats').classList.contains('active')) updateStatsView();
   } else {
     alert('Сначала запустите таймер!');
   }
+}
+
+// СТРИК
+function renderStreak() {
+  const container = $('streakDays');
+  container.innerHTML = '';
+  
+  const today = new Date();
+  const last7Days = [];
+  
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    last7Days.push(d);
+  }
+
+  let currentStreak = 0;
+  let streakActive = true;
+
+  last7Days.forEach(d => {
+    const dateStr = d.toISOString().split('T')[0];
+    const isDone = streakDays[dateStr];
+    const isToday = dateStr === today.toISOString().split('T')[0];
+
+    if (isDone) {
+      if (streakActive) currentStreak++;
+    } else {
+      if (isToday) {
+        // Сегодня еще не отмечен, серию не рвем, но и не увеличиваем
+      } else {
+        streakActive = false; // Если пропущен прошлый день - серия обрывается
+      }
+    }
+
+    const div = document.createElement('div');
+    div.className = `streak-day ${isDone ? 'done' : ''} ${isToday ? 'today' : ''}`;
+    div.textContent = d.getDate();
+    div.title = d.toLocaleDateString();
+    div.onclick = () => toggleStreakDay(dateStr);
+    container.appendChild(div);
+  });
+
+  // Считаем полную серию за все время (упрощенно)
+  let fullStreak = 0;
+  let checkDate = new Date(today);
+  while (true) {
+    const dateStr = checkDate.toISOString().split('T')[0];
+    if (streakDays[dateStr]) {
+      fullStreak++;
+      checkDate.setDate(checkDate.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+
+  $('streakBig').textContent = fullStreak;
+}
+
+function toggleStreakDay(dateStr) {
+  streakDays[dateStr] = !streakDays[dateStr];
+  store.set('streakDays', streakDays);
+  renderStreak();
 }
 
 // СИМУЛЯТОР ЭКЗАМЕНА
@@ -580,58 +632,56 @@ function resetExamTimer() {
   $('examBtn').className = 'btn btn-primary';
 }
 
-// ТРЕКЕР ПРИВЫЧЕК (HEATMAP)
-function renderHeatmap() {
-  const grid = $('heatmapGrid');
-  const monthsContainer = $('heatmapMonths');
-  grid.innerHTML = '';
-  monthsContainer.innerHTML = '';
+// КАЛЬКУЛЯТОР
+const chemTasks = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,4,4,4]; // 56 баллов
+const bioTasks = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]; // 58 баллов (упрощенно)
+
+function renderTaskInputs() {
+  const subj = $('calcSubj').value;
+  const container = $('taskInputs');
+  container.innerHTML = '';
   
-  const today = new Date();
-  const startDate = new Date(today);
-  startDate.setDate(today.getDate() - 90); // Показываем 90 дней (примерно 3 месяца)
+  const tasks = subj === 'chem' ? chemTasks : bioTasks;
   
-  // Выравниваем на понедельник
-  const dayOfWeek = startDate.getDay();
-  const diff = startDate.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
-  const startMonday = new Date(startDate.setDate(diff));
+  tasks.forEach((maxScore, i) => {
+    const div = document.createElement('div');
+    div.className = 'task-input';
+    div.innerHTML = `
+      <label>Задание ${i+1}</label>
+      <input type="number" id="task_${i}" min="0" max="${maxScore}" placeholder="0">
+    `;
+    container.appendChild(div);
+  });
+  $('calcResultBox').style.display = 'none';
+}
 
-  let currentMonth = -1;
-  let colCount = 0;
-  let monthHtml = '';
+function calculateScore() {
+  const subj = $('calcSubj').value;
+  const tasks = subj === 'chem' ? chemTasks : bioTasks;
+  let totalPrimary = 0;
+  
+  tasks.forEach((maxScore, i) => {
+    const val = parseInt($(`task_${i}`).value) || 0;
+    totalPrimary += Math.min(val, maxScore);
+  });
 
-  for (let i = 0; i < 91; i++) {
-    const currentDate = new Date(startMonday);
-    currentDate.setDate(startMonday.getDate() + i);
-    const dateStr = currentDate.toISOString().split('T')[0];
-    const minutes = habits[dateStr] || 0;
-    
-    let level = 0;
-    if (minutes > 0 && minutes <= 30) level = 1;
-    else if (minutes > 30 && minutes <= 60) level = 2;
-    else if (minutes > 60 && minutes <= 120) level = 3;
-    else if (minutes > 120) level = 4;
-
-    const cell = document.createElement('div');
-    cell.className = 'heat-cell';
-    cell.setAttribute('data-level', level);
-    cell.title = `${currentDate.toLocaleDateString()}: ${minutes} мин.`;
-    
-    // Добавляем только ячейки, начиная с текущего дня (если хотим до сегодня)
-    if (currentDate <= today) {
-      grid.appendChild(cell);
-      
-      // Метки месяцев
-      if (currentDate.getMonth() !== currentMonth) {
-        currentMonth = currentDate.getMonth();
-        const monthNames = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
-        monthHtml += `<span style="width:${colCount * 18}px;display:inline-block;">${monthNames[currentMonth]}</span>`;
-        colCount = 0;
-      }
-      colCount++;
-    }
+  // Примерная шкала перевода (для наглядности)
+  let secondary = 0;
+  if (subj === 'chem') {
+     // Шкала химии (56 первичных -> 100 тестовых)
+     if (totalPrimary >= 50) secondary = 100;
+     else if (totalPrimary >= 45) secondary = 90 + (totalPrimary - 45) * 2;
+     else if (totalPrimary >= 35) secondary = 70 + (totalPrimary - 35) * 2;
+     else secondary = Math.round((totalPrimary / 56) * 100); // Грубая оценка для низа
+  } else {
+     // Шкала биологии (58 первичных -> 100 тестовых)
+     if (totalPrimary >= 50) secondary = 100;
+     else if (totalPrimary >= 45) secondary = 85 + (totalPrimary - 45) * 3;
+     else secondary = Math.round((totalPrimary / 58) * 100);
   }
-  monthsContainer.innerHTML = monthHtml;
+
+  $('calcResultValue').textContent = Math.min(secondary, 100);
+  $('calcResultBox').style.display = 'block';
 }
 
 // ЖУРНАЛ ОШИБОК
@@ -670,29 +720,8 @@ function deleteError(i) {
   renderErrors();
 }
 
-// СТАТИСТИКА И КАЛЬКУЛЯТОР
-// Шкала перевода (примерная, на основе реальных данных для 2026 года)
-const scaleChem = [0, 3, 6, 10, 14, 18, 22, 26, 30, 33, 36, 38, 40, 42, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56];
-const scaleBio = [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58];
-
-function calcChem() {
-  const prim = parseInt($('chemPrimary').value) || 0;
-  if (prim < 0 || prim > 56) { $('chemSecondary').textContent = 'Ошибка'; return; }
-  // Простая линейная интерполяция для наглядности (в реальности шаг сложнее)
-  const sec = Math.round((prim / 56) * 100);
-  $('chemSecondary').textContent = sec > 100 ? 100 : sec;
-}
-
-function calcBio() {
-  const prim = parseInt($('bioPrimary').value) || 0;
-  if (prim < 0 || prim > 58) { $('bioSecondary').textContent = 'Ошибка'; return; }
-  const sec = Math.round((prim / 58) * 100);
-  $('bioSecondary').textContent = sec > 100 ? 100 : sec;
-}
-
 function updateStatsView() {
   $('totalDone').textContent = completedEvents.length;
-  
   let h = Math.floor(totalStudyTime / 3600);
   let m = Math.floor((totalStudyTime % 3600) / 60);
   $('totalTime').textContent = `${h}ч ${m}м`;
@@ -708,6 +737,7 @@ notesArea.addEventListener('input', () => {
 document.addEventListener('DOMContentLoaded', () => {
   renderCalendar();
   updateStatsView();
+  renderTaskInputs(); // Инициализация калькулятора
 });
 </script>
 </body>
